@@ -1,0 +1,83 @@
+[
+  {
+    "corpus_size": 100,
+    "scope": "bench_100",
+    "seed": 20261126,
+    "synthetic": true,
+    "index_build_ms": {
+      "surface": 509.4585,
+      "lemma": 274.322465
+    },
+    "tfidf_norms_ms": 79.755475,
+    "modes": {
+      "surface": {
+        "documents": 100,
+        "terms": 856,
+        "postings": 6838,
+        "total_tokens": 10791,
+        "avg_tokens": 107.91
+      },
+      "lemma": {
+        "documents": 100,
+        "terms": 271,
+        "postings": 4320,
+        "total_tokens": 10791,
+        "avg_tokens": 107.91
+      }
+    }
+  },
+  {
+    "corpus_size": 1000,
+    "scope": "bench_1000",
+    "seed": 20261126,
+    "synthetic": true,
+    "index_build_ms": {
+      "surface": 3215.517555,
+      "lemma": 2220.526975
+    },
+    "tfidf_norms_ms": 218.371499,
+    "modes": {
+      "surface": {
+        "documents": 1000,
+        "terms": 2011,
+        "postings": 69015,
+        "total_tokens": 109061,
+        "avg_tokens": 109.061
+      },
+      "lemma": {
+        "documents": 1000,
+        "terms": 1172,
+        "postings": 43467,
+        "total_tokens": 109061,
+        "avg_tokens": 109.061
+      }
+    }
+  },
+  {
+    "corpus_size": 10000,
+    "scope": "bench_10000",
+    "seed": 20261126,
+    "synthetic": true,
+    "index_build_ms": {
+      "surface": 33151.032285,
+      "lemma": 22121.631403
+    },
+    "tfidf_norms_ms": 1682.245849,
+    "modes": {
+      "surface": {
+        "documents": 10000,
+        "terms": 11012,
+        "postings": 691049,
+        "total_tokens": 1092438,
+        "avg_tokens": 109.2438
+      },
+      "lemma": {
+        "documents": 10000,
+        "terms": 10172,
+        "postings": 435436,
+        "total_tokens": 1092438,
+        "avg_tokens": 109.2438
+      }
+    }
+  }
+]

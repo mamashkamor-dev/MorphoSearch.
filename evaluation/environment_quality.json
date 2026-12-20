@@ -1,0 +1,53 @@
+{
+  "collected_at": "2026-11-26T19:35:07.802722+00:00",
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "machine": "x86_64",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "cpu_count": 12,
+  "memory": {
+    "total_mb": 7795,
+    "available_mb": 6664
+  },
+  "python": "3.12.8",
+  "postgresql": "16.4",
+  "packages": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.1.9",
+    "alembic": "1.20.1",
+    "psycopg": "3.3.9",
+    "pymorphy3": "2.0.6",
+    "pymorphy3-dicts-ru": "2.4.417150.4580142",
+    "pymupdf": "1.28.2",
+    "python-docx": "1.2.0"
+  },
+  "lexicon_overrides": 0,
+  "notes": "cpu_model/memory are read from /proc inside the container; null means not determinable",
+  "run_id": 1,
+  "kind": "quality",
+  "settings": {
+    "configurations": [
+      [
+        "surface",
+        "tfidf"
+      ],
+      [
+        "surface",
+        "bm25"
+      ],
+      [
+        "lemma",
+        "tfidf"
+      ],
+      [
+        "lemma",
+        "bm25"
+      ]
+    ],
+    "k": 10,
+    "source": "cli"
+  },
+  "created_at": "2026-11-26T19:35:07.812456+00:00",
+  "finished_at": "2026-11-26T19:35:11.560155+00:00"
+}

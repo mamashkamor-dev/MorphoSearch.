@@ -1,0 +1,4588 @@
+{
+  "dataset": {
+    "id": "demo-v1",
+    "title": "Демонстрационный корпус MorphoSearch",
+    "queries": 35,
+    "judgments": 121,
+    "relevant_judgments": 67,
+    "indexed_documents": 100,
+    "corpus_checksum": "da39de30bb529d4b751d1d4cb4795849188f9529936bcaaff8b4d277f040bfeb"
+  },
+  "parameters": {
+    "k": 10,
+    "relevant_grade": 2,
+    "operator": "or",
+    "filters": null,
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75
+    },
+    "synonyms": false,
+    "field_boosts": false
+  },
+  "qrels": {
+    "Q01": {
+      "P01": 3,
+      "P11": 2
+    },
+    "Q02": {
+      "P03": 3,
+      "P08": 1,
+      "P13": 1,
+      "S12": 1
+    },
+    "Q03": {
+      "B02": 3,
+      "B06": 2,
+      "B05": 1,
+      "B11": 1,
+      "B14": 1,
+      "B15": 1
+    },
+    "Q04": {
+      "B03": 3,
+      "B04": 3,
+      "B15": 2,
+      "B07": 1,
+      "B08": 1,
+      "B10": 1
+    },
+    "Q05": {
+      "B04": 3,
+      "B03": 2
+    },
+    "Q06": {
+      "B01": 3,
+      "B12": 2
+    },
+    "Q07": {
+      "A02": 3,
+      "A09": 3,
+      "A03": 1,
+      "A08": 1,
+      "A11": 1,
+      "A13": 1
+    },
+    "Q08": {
+      "A03": 3,
+      "A08": 2,
+      "A10": 1
+    },
+    "Q09": {
+      "A04": 3,
+      "A05": 3,
+      "A13": 1,
+      "B11": 1
+    },
+    "Q10": {
+      "A14": 3,
+      "B11": 2,
+      "O13": 1
+    },
+    "Q11": {
+      "A07": 3
+    },
+    "Q12": {
+      "S01": 3,
+      "O11": 1,
+      "P12": 1,
+      "S02": 1
+    },
+    "Q13": {
+      "S05": 3,
+      "S11": 2,
+      "S14": 2,
+      "S07": 1,
+      "S13": 1
+    },
+    "Q14": {
+      "S03": 3,
+      "O11": 1,
+      "S02": 1
+    },
+    "Q15": {
+      "S04": 3,
+      "S10": 2
+    },
+    "Q16": {
+      "B10": 3,
+      "S07": 3,
+      "B07": 2
+    },
+    "Q17": {
+      "E02": 3,
+      "E01": 1,
+      "E12": 1
+    },
+    "Q18": {
+      "E04": 3,
+      "E07": 2,
+      "E13": 2,
+      "E09": 1
+    },
+    "Q19": {
+      "E05": 3,
+      "E03": 1
+    },
+    "Q20": {
+      "O01": 3,
+      "O05": 2,
+      "O09": 1
+    },
+    "Q21": {
+      "O03": 3,
+      "O10": 2,
+      "O09": 1,
+      "O14": 1
+    },
+    "Q22": {
+      "O02": 3,
+      "O07": 1,
+      "O12": 1,
+      "O13": 1,
+      "O14": 1
+    },
+    "Q23": {
+      "T02": 3,
+      "T08": 1
+    },
+    "Q24": {
+      "T03": 3,
+      "T08": 1,
+      "T14": 1
+    },
+    "Q25": {
+      "T05": 3,
+      "T04": 1
+    },
+    "Q26": {
+      "T08": 3,
+      "T13": 2
+    },
+    "Q27": {
+      "T09": 3
+    },
+    "Q28": {
+      "T09": 3,
+      "T01": 2,
+      "T02": 2
+    },
+    "Q29": {
+      "P05": 3
+    },
+    "Q30": {
+      "P04": 3,
+      "P15": 1
+    },
+    "Q31": {
+      "S06": 3,
+      "S14": 2,
+      "S07": 1
+    },
+    "Q32": {
+      "A01": 3,
+      "A03": 2,
+      "A07": 2,
+      "A08": 2,
+      "A10": 2,
+      "A11": 2,
+      "A12": 2,
+      "A02": 1,
+      "A06": 1,
+      "O09": 1
+    },
+    "Q33": {
+      "E13": 3,
+      "E07": 2,
+      "E04": 1
+    },
+    "Q34": {
+      "P09": 3,
+      "P03": 2,
+      "B14": 1,
+      "O06": 1,
+      "P01": 1,
+      "P05": 1,
+      "P06": 1,
+      "P11": 1,
+      "P13": 1
+    },
+    "Q35": {
+      "B07": 3,
+      "B08": 2,
+      "B10": 1
+    }
+  },
+  "runs": [
+    {
+      "query_id": "Q01",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P01",
+          "score": 0.15424112720128721
+        },
+        {
+          "document_key": "T10",
+          "score": 0.09045269017707071
+        },
+        {
+          "document_key": "P08",
+          "score": 0.07486901310146754
+        },
+        {
+          "document_key": "E10",
+          "score": 0.04874066701154745
+        },
+        {
+          "document_key": "T14",
+          "score": 0.048206469682263726
+        },
+        {
+          "document_key": "O03",
+          "score": 0.04698545456333008
+        },
+        {
+          "document_key": "B11",
+          "score": 0.046903638889196964
+        },
+        {
+          "document_key": "S10",
+          "score": 0.045081214706368264
+        },
+        {
+          "document_key": "A02",
+          "score": 0.044746353578407255
+        },
+        {
+          "document_key": "P05",
+          "score": 0.0428281740699625
+        }
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P03",
+          "score": 0.24190867112909661
+        },
+        {
+          "document_key": "S12",
+          "score": 0.17612322077593356
+        },
+        {
+          "document_key": "E07",
+          "score": 0.0836121101470147
+        },
+        {
+          "document_key": "T11",
+          "score": 0.07415697369283736
+        },
+        {
+          "document_key": "E08",
+          "score": 0.07207641539116223
+        },
+        {
+          "document_key": "P13",
+          "score": 0.06932076401692898
+        }
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B14",
+          "score": 0.21016048022682435
+        },
+        {
+          "document_key": "B02",
+          "score": 0.14833910772487827
+        },
+        {
+          "document_key": "B07",
+          "score": 0.11827470796724937
+        },
+        {
+          "document_key": "B09",
+          "score": 0.11349771534902661
+        },
+        {
+          "document_key": "B03",
+          "score": 0.09834993861553273
+        },
+        {
+          "document_key": "B12",
+          "score": 0.07763371828676972
+        },
+        {
+          "document_key": "B11",
+          "score": 0.07208083464385284
+        },
+        {
+          "document_key": "B05",
+          "score": 0.06921021868679872
+        },
+        {
+          "document_key": "A12",
+          "score": 0.06917119990738287
+        },
+        {
+          "document_key": "B13",
+          "score": 0.05709247526290867
+        }
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": []
+    },
+    {
+      "query_id": "Q05",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B04",
+          "score": 0.24455702465564802
+        },
+        {
+          "document_key": "O09",
+          "score": 0.07650556043318622
+        },
+        {
+          "document_key": "O01",
+          "score": 0.06658801231834072
+        },
+        {
+          "document_key": "P03",
+          "score": 0.06030965386188919
+        },
+        {
+          "document_key": "B09",
+          "score": 0.054406558943356
+        },
+        {
+          "document_key": "B15",
+          "score": 0.05268358829874701
+        },
+        {
+          "document_key": "B03",
+          "score": 0.05208440890358867
+        },
+        {
+          "document_key": "B10",
+          "score": 0.049964031203002204
+        }
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B01",
+          "score": 0.14980680726918078
+        },
+        {
+          "document_key": "A02",
+          "score": 0.08734064615706283
+        }
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 0.09762582183312256
+        },
+        {
+          "document_key": "S14",
+          "score": 0.08101666591679177
+        },
+        {
+          "document_key": "T05",
+          "score": 0.07971739112739784
+        }
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 0.1746867967966899
+        },
+        {
+          "document_key": "A10",
+          "score": 0.11670652890013387
+        },
+        {
+          "document_key": "O14",
+          "score": 0.07143114434522227
+        }
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A04",
+          "score": 0.22758755821176357
+        },
+        {
+          "document_key": "B11",
+          "score": 0.07249270424786314
+        },
+        {
+          "document_key": "A13",
+          "score": 0.06942241714612625
+        }
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A14",
+          "score": 0.22057148700745105
+        },
+        {
+          "document_key": "B11",
+          "score": 0.11261361661683086
+        },
+        {
+          "document_key": "B09",
+          "score": 0.06844524077424273
+        },
+        {
+          "document_key": "A04",
+          "score": 0.06339696923127489
+        }
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A12",
+          "score": 0.06634539351865343
+        },
+        {
+          "document_key": "B07",
+          "score": 0.05932134688479483
+        },
+        {
+          "document_key": "B13",
+          "score": 0.054760113216821255
+        },
+        {
+          "document_key": "S13",
+          "score": 0.05387579748170269
+        },
+        {
+          "document_key": "B09",
+          "score": 0.053431061641341836
+        },
+        {
+          "document_key": "A03",
+          "score": 0.05313484304555422
+        },
+        {
+          "document_key": "B10",
+          "score": 0.04906818741903813
+        },
+        {
+          "document_key": "S04",
+          "score": 0.042671092906159266
+        },
+        {
+          "document_key": "B14",
+          "score": 0.0417551140491711
+        },
+        {
+          "document_key": "B03",
+          "score": 0.041267939432557396
+        }
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S01",
+          "score": 0.16352426436894252
+        }
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S05",
+          "score": 0.12930581155467835
+        },
+        {
+          "document_key": "S14",
+          "score": 0.10585274789063935
+        },
+        {
+          "document_key": "A12",
+          "score": 0.0792209180842804
+        },
+        {
+          "document_key": "B07",
+          "score": 0.0708337280551094
+        },
+        {
+          "document_key": "B13",
+          "score": 0.06538730442854362
+        },
+        {
+          "document_key": "S13",
+          "score": 0.06433137121755482
+        },
+        {
+          "document_key": "B09",
+          "score": 0.06380032633697143
+        },
+        {
+          "document_key": "A03",
+          "score": 0.06344662116066055
+        },
+        {
+          "document_key": "B10",
+          "score": 0.058590757397117846
+        },
+        {
+          "document_key": "S04",
+          "score": 0.05095219089679721
+        }
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S03",
+          "score": 0.17973735990612058
+        }
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": []
+    },
+    {
+      "query_id": "Q16",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B10",
+          "score": 0.24600806737832406
+        },
+        {
+          "document_key": "S07",
+          "score": 0.23977634692193114
+        }
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E02",
+          "score": 0.18737698804146277
+        }
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E04",
+          "score": 0.2531371316564383
+        },
+        {
+          "document_key": "O12",
+          "score": 0.09147359715151568
+        },
+        {
+          "document_key": "E09",
+          "score": 0.08138715615317824
+        }
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E05",
+          "score": 0.3679119566613783
+        }
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O05",
+          "score": 0.14898607361933475
+        },
+        {
+          "document_key": "O01",
+          "score": 0.1005326056647683
+        },
+        {
+          "document_key": "O09",
+          "score": 0.08235217302948386
+        },
+        {
+          "document_key": "A03",
+          "score": 0.08127068290979074
+        },
+        {
+          "document_key": "A09",
+          "score": 0.07775851287278134
+        },
+        {
+          "document_key": "A12",
+          "score": 0.048200973909804365
+        },
+        {
+          "document_key": "O08",
+          "score": 0.04737002747522514
+        },
+        {
+          "document_key": "O03",
+          "score": 0.04698545456333008
+        },
+        {
+          "document_key": "A07",
+          "score": 0.045492995918257055
+        },
+        {
+          "document_key": "A01",
+          "score": 0.044899948562195244
+        }
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O03",
+          "score": 0.18833802490916238
+        },
+        {
+          "document_key": "O09",
+          "score": 0.13424430085654152
+        },
+        {
+          "document_key": "O10",
+          "score": 0.06287832453519673
+        },
+        {
+          "document_key": "O12",
+          "score": 0.06026569333674235
+        },
+        {
+          "document_key": "O05",
+          "score": 0.05704602245523894
+        },
+        {
+          "document_key": "O07",
+          "score": 0.057045277041098554
+        },
+        {
+          "document_key": "O14",
+          "score": 0.054537665451693376
+        }
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O02",
+          "score": 0.14584960683324544
+        },
+        {
+          "document_key": "O13",
+          "score": 0.09777547484705043
+        },
+        {
+          "document_key": "O14",
+          "score": 0.085976710348612
+        },
+        {
+          "document_key": "P10",
+          "score": 0.08400368025316178
+        },
+        {
+          "document_key": "S08",
+          "score": 0.053969082454148096
+        },
+        {
+          "document_key": "O04",
+          "score": 0.05386676367747522
+        },
+        {
+          "document_key": "S12",
+          "score": 0.053552360378900876
+        },
+        {
+          "document_key": "T14",
+          "score": 0.05296531942208714
+        },
+        {
+          "document_key": "E14",
+          "score": 0.05265198331966788
+        },
+        {
+          "document_key": "P06",
+          "score": 0.04620614255880036
+        }
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": []
+    },
+    {
+      "query_id": "Q24",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": []
+    },
+    {
+      "query_id": "Q25",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T05",
+          "score": 0.0846973867693809
+        }
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T08",
+          "score": 0.25307333889875366
+        },
+        {
+          "document_key": "O01",
+          "score": 0.012556796324850733
+        },
+        {
+          "document_key": "E06",
+          "score": 0.01222666075972102
+        },
+        {
+          "document_key": "O09",
+          "score": 0.011043702707262286
+        },
+        {
+          "document_key": "E09",
+          "score": 0.010887030211711541
+        },
+        {
+          "document_key": "O13",
+          "score": 0.010869097192480266
+        },
+        {
+          "document_key": "O12",
+          "score": 0.010838689715445353
+        },
+        {
+          "document_key": "O03",
+          "score": 0.010668363091768832
+        },
+        {
+          "document_key": "B15",
+          "score": 0.010612361673178623
+        },
+        {
+          "document_key": "S07",
+          "score": 0.010549388271725623
+        }
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 0.17757561219086698
+        }
+      ]
+    },
+    {
+      "query_id": "Q28",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 0.16514639165619163
+        },
+        {
+          "document_key": "O05",
+          "score": 0.10365934787421567
+        },
+        {
+          "document_key": "T01",
+          "score": 0.09944326524218464
+        },
+        {
+          "document_key": "T02",
+          "score": 0.09828851675384206
+        },
+        {
+          "document_key": "A05",
+          "score": 0.09279133113519036
+        }
+      ]
+    },
+    {
+      "query_id": "Q29",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": []
+    },
+    {
+      "query_id": "Q30",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P04",
+          "score": 0.3097167706564394
+        },
+        {
+          "document_key": "S10",
+          "score": 0.07023081386434293
+        },
+        {
+          "document_key": "S07",
+          "score": 0.035318223638269156
+        },
+        {
+          "document_key": "E07",
+          "score": 0.03450261620618352
+        },
+        {
+          "document_key": "B09",
+          "score": 0.03429481777122589
+        },
+        {
+          "document_key": "T14",
+          "score": 0.03425154992718553
+        },
+        {
+          "document_key": "A12",
+          "score": 0.03424764508358214
+        },
+        {
+          "document_key": "E13",
+          "score": 0.03411345108581675
+        },
+        {
+          "document_key": "T11",
+          "score": 0.03410526563776569
+        },
+        {
+          "document_key": "S09",
+          "score": 0.033791490663842676
+        }
+      ]
+    },
+    {
+      "query_id": "Q31",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S14",
+          "score": 0.16946267527202794
+        },
+        {
+          "document_key": "S06",
+          "score": 0.16603863108424396
+        }
+      ]
+    },
+    {
+      "query_id": "Q32",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O09",
+          "score": 0.16997489202809263
+        },
+        {
+          "document_key": "A03",
+          "score": 0.16774269633049432
+        },
+        {
+          "document_key": "A12",
+          "score": 0.13037901720338882
+        },
+        {
+          "document_key": "A01",
+          "score": 0.12145005984684029
+        },
+        {
+          "document_key": "A10",
+          "score": 0.12063256631848521
+        },
+        {
+          "document_key": "A08",
+          "score": 0.11785991994251055
+        },
+        {
+          "document_key": "A09",
+          "score": 0.08859578528666295
+        },
+        {
+          "document_key": "O05",
+          "score": 0.05507998143786506
+        },
+        {
+          "document_key": "O08",
+          "score": 0.05397202991889289
+        },
+        {
+          "document_key": "O03",
+          "score": 0.05353385874160886
+        }
+      ]
+    },
+    {
+      "query_id": "Q33",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E13",
+          "score": 0.24810117317847585
+        },
+        {
+          "document_key": "E14",
+          "score": 0.1007441210224536
+        },
+        {
+          "document_key": "B13",
+          "score": 0.08180179524199656
+        },
+        {
+          "document_key": "T14",
+          "score": 0.047081394569272246
+        },
+        {
+          "document_key": "B02",
+          "score": 0.04596421876686543
+        }
+      ]
+    },
+    {
+      "query_id": "Q34",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P09",
+          "score": 0.16473017893188488
+        },
+        {
+          "document_key": "P03",
+          "score": 0.1336136430675549
+        },
+        {
+          "document_key": "P01",
+          "score": 0.1248215964531869
+        },
+        {
+          "document_key": "O06",
+          "score": 0.08652455258217358
+        },
+        {
+          "document_key": "B14",
+          "score": 0.0843573500845673
+        },
+        {
+          "document_key": "P12",
+          "score": 0.08327584838673066
+        },
+        {
+          "document_key": "P13",
+          "score": 0.08096062227622558
+        },
+        {
+          "document_key": "P05",
+          "score": 0.07727615742900759
+        },
+        {
+          "document_key": "P06",
+          "score": 0.07588036394056577
+        },
+        {
+          "document_key": "P11",
+          "score": 0.07444406868677052
+        }
+      ]
+    },
+    {
+      "query_id": "Q35",
+      "mode": "surface",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B07",
+          "score": 0.1831237784139573
+        },
+        {
+          "document_key": "A12",
+          "score": 0.07398984139017926
+        },
+        {
+          "document_key": "B13",
+          "score": 0.06106968210659125
+        },
+        {
+          "document_key": "S13",
+          "score": 0.06008347375797596
+        },
+        {
+          "document_key": "B09",
+          "score": 0.05958749457172582
+        },
+        {
+          "document_key": "A03",
+          "score": 0.059257145081629194
+        },
+        {
+          "document_key": "B10",
+          "score": 0.054721921325517044
+        },
+        {
+          "document_key": "S04",
+          "score": 0.04758774089092792
+        },
+        {
+          "document_key": "B14",
+          "score": 0.04656622113272109
+        },
+        {
+          "document_key": "B03",
+          "score": 0.046022913290219035
+        }
+      ]
+    },
+    {
+      "query_id": "Q01",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P01",
+          "score": 6.111865562761215
+        },
+        {
+          "document_key": "T10",
+          "score": 3.662843935567433
+        },
+        {
+          "document_key": "P08",
+          "score": 2.9574478095654917
+        },
+        {
+          "document_key": "T14",
+          "score": 2.287179341382859
+        },
+        {
+          "document_key": "E10",
+          "score": 2.2752350838019018
+        },
+        {
+          "document_key": "O03",
+          "score": 2.206109740165838
+        },
+        {
+          "document_key": "S10",
+          "score": 2.173098604555201
+        },
+        {
+          "document_key": "A02",
+          "score": 2.162313341902933
+        },
+        {
+          "document_key": "B11",
+          "score": 2.099784935698145
+        },
+        {
+          "document_key": "S01",
+          "score": 2.0797380865886415
+        }
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P03",
+          "score": 8.57827965022038
+        },
+        {
+          "document_key": "S12",
+          "score": 5.411352744685238
+        },
+        {
+          "document_key": "E07",
+          "score": 3.520916434003852
+        },
+        {
+          "document_key": "E08",
+          "score": 3.2240767875412613
+        },
+        {
+          "document_key": "T11",
+          "score": 3.1910918426593744
+        },
+        {
+          "document_key": "P13",
+          "score": 3.0210962591579147
+        }
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B14",
+          "score": 8.433230153318627
+        },
+        {
+          "document_key": "B02",
+          "score": 5.630337358106573
+        },
+        {
+          "document_key": "B07",
+          "score": 4.997823147778247
+        },
+        {
+          "document_key": "B09",
+          "score": 4.883716452198264
+        },
+        {
+          "document_key": "B03",
+          "score": 4.490248601162783
+        },
+        {
+          "document_key": "B12",
+          "score": 3.9195164191839904
+        },
+        {
+          "document_key": "B05",
+          "score": 3.050644198814641
+        },
+        {
+          "document_key": "B11",
+          "score": 3.006535901475577
+        },
+        {
+          "document_key": "T13",
+          "score": 2.7086905990400223
+        },
+        {
+          "document_key": "A12",
+          "score": 2.522112052872998
+        }
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": []
+    },
+    {
+      "query_id": "Q05",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B04",
+          "score": 11.801554325428118
+        },
+        {
+          "document_key": "O09",
+          "score": 3.717927670165666
+        },
+        {
+          "document_key": "O01",
+          "score": 3.4139452642345787
+        },
+        {
+          "document_key": "P03",
+          "score": 3.1879500119249857
+        },
+        {
+          "document_key": "B15",
+          "score": 2.970064691489859
+        },
+        {
+          "document_key": "B09",
+          "score": 2.955025458556508
+        },
+        {
+          "document_key": "B03",
+          "score": 2.8678941676998084
+        },
+        {
+          "document_key": "B10",
+          "score": 2.812606204265714
+        }
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B01",
+          "score": 5.828845570377965
+        },
+        {
+          "document_key": "A02",
+          "score": 4.189389337056159
+        }
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 4.2959962055453085
+        },
+        {
+          "document_key": "T05",
+          "score": 3.77469345548139
+        },
+        {
+          "document_key": "S14",
+          "score": 3.755579900718883
+        }
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 7.727316317736566
+        },
+        {
+          "document_key": "A10",
+          "score": 4.688017625283751
+        },
+        {
+          "document_key": "O14",
+          "score": 3.4139452642345787
+        }
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A04",
+          "score": 8.766409183067273
+        },
+        {
+          "document_key": "A13",
+          "score": 3.2810343806324775
+        },
+        {
+          "document_key": "B11",
+          "score": 3.249408090006853
+        }
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A14",
+          "score": 8.693269395970512
+        },
+        {
+          "document_key": "B11",
+          "score": 4.177844228357048
+        },
+        {
+          "document_key": "B09",
+          "score": 3.1587749886386653
+        },
+        {
+          "document_key": "A04",
+          "score": 2.9496714162922357
+        }
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A12",
+          "score": 2.522112052872998
+        },
+        {
+          "document_key": "B07",
+          "score": 2.397216567786702
+        },
+        {
+          "document_key": "S13",
+          "score": 2.2554824840106016
+        },
+        {
+          "document_key": "B13",
+          "score": 2.249527833995174
+        },
+        {
+          "document_key": "A03",
+          "score": 2.249527833995174
+        },
+        {
+          "document_key": "B09",
+          "score": 2.2436045426730935
+        },
+        {
+          "document_key": "B10",
+          "score": 2.1860432586213774
+        },
+        {
+          "document_key": "S04",
+          "score": 1.954517518210289
+        },
+        {
+          "document_key": "B03",
+          "score": 1.9279825044433818
+        },
+        {
+          "document_key": "B14",
+          "score": 1.9085493010417298
+        }
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S01",
+          "score": 6.46371379095596
+        }
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S05",
+          "score": 4.943443053321733
+        },
+        {
+          "document_key": "S14",
+          "score": 3.755579900718883
+        },
+        {
+          "document_key": "A12",
+          "score": 2.522112052872998
+        },
+        {
+          "document_key": "B07",
+          "score": 2.397216567786702
+        },
+        {
+          "document_key": "S13",
+          "score": 2.2554824840106016
+        },
+        {
+          "document_key": "B13",
+          "score": 2.249527833995174
+        },
+        {
+          "document_key": "A03",
+          "score": 2.249527833995174
+        },
+        {
+          "document_key": "B09",
+          "score": 2.2436045426730935
+        },
+        {
+          "document_key": "B10",
+          "score": 2.1860432586213774
+        },
+        {
+          "document_key": "S04",
+          "score": 1.954517518210289
+        }
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S03",
+          "score": 8.42057064151793
+        }
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": []
+    },
+    {
+      "query_id": "Q16",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B10",
+          "score": 9.283085864497282
+        },
+        {
+          "document_key": "S07",
+          "score": 9.006769744846036
+        }
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E02",
+          "score": 7.124483193334351
+        }
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E04",
+          "score": 9.90121988028099
+        },
+        {
+          "document_key": "O12",
+          "score": 3.8732557109758887
+        },
+        {
+          "document_key": "E09",
+          "score": 3.699383259571787
+        }
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E05",
+          "score": 13.371110029523587
+        }
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "O05",
+          "score": 6.022682606364759
+        },
+        {
+          "document_key": "O01",
+          "score": 3.755579900718883
+        },
+        {
+          "document_key": "A03",
+          "score": 3.0294221332591844
+        },
+        {
+          "document_key": "A09",
+          "score": 2.9981514560772564
+        },
+        {
+          "document_key": "O09",
+          "score": 2.9981514560772564
+        },
+        {
+          "document_key": "O08",
+          "score": 2.2752350838019018
+        },
+        {
+          "document_key": "A10",
+          "score": 2.217337460104026
+        },
+        {
+          "document_key": "O03",
+          "score": 2.206109740165838
+        },
+        {
+          "document_key": "A12",
+          "score": 2.194995152835248
+        },
+        {
+          "document_key": "A07",
+          "score": 2.162313341902933
+        }
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "O03",
+          "score": 8.946018421242165
+        },
+        {
+          "document_key": "O09",
+          "score": 5.2979596912661835
+        },
+        {
+          "document_key": "O10",
+          "score": 3.448872719066209
+        },
+        {
+          "document_key": "O12",
+          "score": 3.2577507569711317
+        },
+        {
+          "document_key": "O05",
+          "score": 3.1910918426593744
+        },
+        {
+          "document_key": "O07",
+          "score": 3.1910918426593744
+        },
+        {
+          "document_key": "O14",
+          "score": 3.1587749886386653
+        }
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "O02",
+          "score": 5.974171145626157
+        },
+        {
+          "document_key": "O13",
+          "score": 3.755579900718883
+        },
+        {
+          "document_key": "O14",
+          "score": 3.2843850764714424
+        },
+        {
+          "document_key": "P10",
+          "score": 3.228458226011791
+        },
+        {
+          "document_key": "T14",
+          "score": 2.488294457299419
+        },
+        {
+          "document_key": "S12",
+          "score": 2.4752999232034254
+        },
+        {
+          "document_key": "O04",
+          "score": 2.462440405826373
+        },
+        {
+          "document_key": "S08",
+          "score": 2.4000962842423723
+        },
+        {
+          "document_key": "E14",
+          "score": 2.388004374548419
+        },
+        {
+          "document_key": "P06",
+          "score": 2.209868023896493
+        }
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": []
+    },
+    {
+      "query_id": "Q24",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": []
+    },
+    {
+      "query_id": "Q25",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T05",
+          "score": 4.2959962055453085
+        }
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T08",
+          "score": 10.658875397424671
+        },
+        {
+          "document_key": "O01",
+          "score": 0.02914055152981081
+        },
+        {
+          "document_key": "E06",
+          "score": 0.029041268111948158
+        },
+        {
+          "document_key": "E09",
+          "score": 0.028102132802268392
+        },
+        {
+          "document_key": "P02",
+          "score": 0.027767740379406127
+        },
+        {
+          "document_key": "T03",
+          "score": 0.027728981176872055
+        },
+        {
+          "document_key": "B15",
+          "score": 0.027601434921017933
+        },
+        {
+          "document_key": "O03",
+          "score": 0.027559179850028485
+        },
+        {
+          "document_key": "O13",
+          "score": 0.027559179850028485
+        },
+        {
+          "document_key": "O14",
+          "score": 0.027559179850028485
+        }
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 8.505417887386592
+        }
+      ]
+    },
+    {
+      "query_id": "Q28",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 4.029809988747225
+        },
+        {
+          "document_key": "T02",
+          "score": 3.0636160382315296
+        },
+        {
+          "document_key": "O05",
+          "score": 2.9852577880877753
+        },
+        {
+          "document_key": "T01",
+          "score": 2.970064691489859
+        },
+        {
+          "document_key": "A05",
+          "score": 2.7594096321740436
+        }
+      ]
+    },
+    {
+      "query_id": "Q29",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": []
+    },
+    {
+      "query_id": "Q30",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P04",
+          "score": 13.148051550962943
+        },
+        {
+          "document_key": "S10",
+          "score": 3.699383259571787
+        },
+        {
+          "document_key": "T14",
+          "score": 2.199407332453766
+        },
+        {
+          "document_key": "E07",
+          "score": 2.1879214435997727
+        },
+        {
+          "document_key": "E13",
+          "score": 2.1879214435997727
+        },
+        {
+          "document_key": "S07",
+          "score": 2.1541724625285865
+        },
+        {
+          "document_key": "S09",
+          "score": 2.1541724625285865
+        },
+        {
+          "document_key": "T11",
+          "score": 2.1431529886411833
+        },
+        {
+          "document_key": "B09",
+          "score": 2.1214488304116776
+        },
+        {
+          "document_key": "A12",
+          "score": 2.1107607726674527
+        }
+      ]
+    },
+    {
+      "query_id": "Q31",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S14",
+          "score": 7.511159801437766
+        },
+        {
+          "document_key": "S06",
+          "score": 7.473317875423323
+        }
+      ]
+    },
+    {
+      "query_id": "Q32",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 5.829006430476157
+        },
+        {
+          "document_key": "O09",
+          "score": 5.7556341619826705
+        },
+        {
+          "document_key": "A10",
+          "score": 5.016921757320999
+        },
+        {
+          "document_key": "A12",
+          "score": 4.9663703146731
+        },
+        {
+          "document_key": "A01",
+          "score": 4.820649028971512
+        },
+        {
+          "document_key": "A08",
+          "score": 4.820649028971512
+        },
+        {
+          "document_key": "A09",
+          "score": 2.9981514560772564
+        },
+        {
+          "document_key": "O08",
+          "score": 2.2752350838019018
+        },
+        {
+          "document_key": "O05",
+          "score": 2.228680048808598
+        },
+        {
+          "document_key": "O03",
+          "score": 2.206109740165838
+        }
+      ]
+    },
+    {
+      "query_id": "Q33",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E13",
+          "score": 15.947347203270157
+        },
+        {
+          "document_key": "E14",
+          "score": 5.121537397802374
+        },
+        {
+          "document_key": "B13",
+          "score": 4.337618700621919
+        },
+        {
+          "document_key": "T14",
+          "score": 3.2748529080643713
+        },
+        {
+          "document_key": "B02",
+          "score": 3.065635979805764
+        }
+      ]
+    },
+    {
+      "query_id": "Q34",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P09",
+          "score": 3.4407372173954216
+        },
+        {
+          "document_key": "P03",
+          "score": 2.9998204790780933
+        },
+        {
+          "document_key": "P01",
+          "score": 2.8946079947355927
+        },
+        {
+          "document_key": "O06",
+          "score": 2.2984772730408665
+        },
+        {
+          "document_key": "P13",
+          "score": 2.1982955786084224
+        },
+        {
+          "document_key": "B14",
+          "score": 2.1982955786084224
+        },
+        {
+          "document_key": "P12",
+          "score": 2.1668145690441265
+        },
+        {
+          "document_key": "P05",
+          "score": 2.1565203154208508
+        },
+        {
+          "document_key": "P11",
+          "score": 2.146323412611239
+        },
+        {
+          "document_key": "P06",
+          "score": 2.116303192790113
+        }
+      ]
+    },
+    {
+      "query_id": "Q35",
+      "mode": "surface",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B07",
+          "score": 6.6075018885456664
+        },
+        {
+          "document_key": "A12",
+          "score": 2.522112052872998
+        },
+        {
+          "document_key": "S13",
+          "score": 2.2554824840106016
+        },
+        {
+          "document_key": "B13",
+          "score": 2.249527833995174
+        },
+        {
+          "document_key": "A03",
+          "score": 2.249527833995174
+        },
+        {
+          "document_key": "B09",
+          "score": 2.2436045426730935
+        },
+        {
+          "document_key": "B10",
+          "score": 2.1860432586213774
+        },
+        {
+          "document_key": "S04",
+          "score": 1.954517518210289
+        },
+        {
+          "document_key": "B03",
+          "score": 1.9279825044433818
+        },
+        {
+          "document_key": "B14",
+          "score": 1.9085493010417298
+        }
+      ]
+    },
+    {
+      "query_id": "Q01",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P01",
+          "score": 0.29750500643280453
+        },
+        {
+          "document_key": "P11",
+          "score": 0.14443274342886567
+        },
+        {
+          "document_key": "A02",
+          "score": 0.09177034974667313
+        },
+        {
+          "document_key": "T10",
+          "score": 0.08845884781390952
+        },
+        {
+          "document_key": "P08",
+          "score": 0.07522564686336342
+        },
+        {
+          "document_key": "P03",
+          "score": 0.0747885267064533
+        },
+        {
+          "document_key": "S01",
+          "score": 0.07192699178834963
+        },
+        {
+          "document_key": "T14",
+          "score": 0.04801363448302414
+        },
+        {
+          "document_key": "E10",
+          "score": 0.04737222440531988
+        },
+        {
+          "document_key": "O03",
+          "score": 0.04734703265109226
+        }
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P03",
+          "score": 0.2509556843605867
+        },
+        {
+          "document_key": "S12",
+          "score": 0.21749852128145136
+        },
+        {
+          "document_key": "P13",
+          "score": 0.10831565724641239
+        },
+        {
+          "document_key": "E07",
+          "score": 0.10133444776421954
+        },
+        {
+          "document_key": "T11",
+          "score": 0.09870105886545305
+        },
+        {
+          "document_key": "P10",
+          "score": 0.09427189426826042
+        },
+        {
+          "document_key": "P08",
+          "score": 0.07522564686336342
+        },
+        {
+          "document_key": "O11",
+          "score": 0.04986908543637616
+        },
+        {
+          "document_key": "S08",
+          "score": 0.04934333186628071
+        },
+        {
+          "document_key": "O06",
+          "score": 0.047161446146313665
+        }
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B02",
+          "score": 0.2921429007570851
+        },
+        {
+          "document_key": "B14",
+          "score": 0.21944371618686653
+        },
+        {
+          "document_key": "B06",
+          "score": 0.15866630293311978
+        },
+        {
+          "document_key": "B07",
+          "score": 0.15129971882617116
+        },
+        {
+          "document_key": "B09",
+          "score": 0.14671996766701528
+        },
+        {
+          "document_key": "B10",
+          "score": 0.1384069012194912
+        },
+        {
+          "document_key": "B11",
+          "score": 0.13835743844064038
+        },
+        {
+          "document_key": "B03",
+          "score": 0.12960037844785516
+        },
+        {
+          "document_key": "B05",
+          "score": 0.11226635016223199
+        },
+        {
+          "document_key": "S04",
+          "score": 0.10045328969086752
+        }
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B15",
+          "score": 0.27703923073361353
+        },
+        {
+          "document_key": "B03",
+          "score": 0.25650703271487074
+        },
+        {
+          "document_key": "B04",
+          "score": 0.24409750296213117
+        },
+        {
+          "document_key": "B07",
+          "score": 0.16827327872930367
+        },
+        {
+          "document_key": "B09",
+          "score": 0.10205058004309142
+        },
+        {
+          "document_key": "B08",
+          "score": 0.09858702291260335
+        },
+        {
+          "document_key": "B10",
+          "score": 0.09626845463510367
+        }
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B04",
+          "score": 0.42920499865306594
+        },
+        {
+          "document_key": "B15",
+          "score": 0.14792570756043638
+        },
+        {
+          "document_key": "B03",
+          "score": 0.1369624951964302
+        },
+        {
+          "document_key": "B07",
+          "score": 0.08984988787917034
+        },
+        {
+          "document_key": "O01",
+          "score": 0.08049826025838942
+        },
+        {
+          "document_key": "P03",
+          "score": 0.07243643432542281
+        },
+        {
+          "document_key": "O09",
+          "score": 0.06055038401039886
+        },
+        {
+          "document_key": "E14",
+          "score": 0.05670827060933748
+        },
+        {
+          "document_key": "B09",
+          "score": 0.054490132028783604
+        },
+        {
+          "document_key": "T12",
+          "score": 0.05348598763348916
+        }
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B01",
+          "score": 0.3075108778334985
+        },
+        {
+          "document_key": "T02",
+          "score": 0.16892359893373754
+        },
+        {
+          "document_key": "A14",
+          "score": 0.12301070099488966
+        },
+        {
+          "document_key": "B12",
+          "score": 0.08655169348870292
+        },
+        {
+          "document_key": "A02",
+          "score": 0.07314568702678843
+        },
+        {
+          "document_key": "A04",
+          "score": 0.07214134919880653
+        }
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A02",
+          "score": 0.2775885172220578
+        },
+        {
+          "document_key": "A09",
+          "score": 0.25408742278224833
+        },
+        {
+          "document_key": "S14",
+          "score": 0.14054918773304756
+        },
+        {
+          "document_key": "A03",
+          "score": 0.13575420769823596
+        },
+        {
+          "document_key": "A11",
+          "score": 0.13148771565975165
+        },
+        {
+          "document_key": "A08",
+          "score": 0.12896906411047537
+        },
+        {
+          "document_key": "A13",
+          "score": 0.12484815062506613
+        },
+        {
+          "document_key": "S06",
+          "score": 0.1105370792060376
+        },
+        {
+          "document_key": "S07",
+          "score": 0.09447068434527287
+        },
+        {
+          "document_key": "O11",
+          "score": 0.05676957314554817
+        }
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 0.3429527991116997
+        },
+        {
+          "document_key": "A10",
+          "score": 0.18823803773027137
+        },
+        {
+          "document_key": "A08",
+          "score": 0.13653455705484546
+        },
+        {
+          "document_key": "A13",
+          "score": 0.07908720003153649
+        },
+        {
+          "document_key": "A12",
+          "score": 0.06989533471543095
+        },
+        {
+          "document_key": "B09",
+          "score": 0.06969103049139813
+        },
+        {
+          "document_key": "A01",
+          "score": 0.06787229501947338
+        },
+        {
+          "document_key": "B01",
+          "score": 0.06684885800345315
+        },
+        {
+          "document_key": "S08",
+          "score": 0.04272829583442271
+        },
+        {
+          "document_key": "O09",
+          "score": 0.04246993968089962
+        }
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A04",
+          "score": 0.3112923849979114
+        },
+        {
+          "document_key": "A05",
+          "score": 0.1809022470434678
+        },
+        {
+          "document_key": "A13",
+          "score": 0.15216232657057008
+        },
+        {
+          "document_key": "A14",
+          "score": 0.12980633926854726
+        },
+        {
+          "document_key": "B11",
+          "score": 0.0952293497094479
+        },
+        {
+          "document_key": "O13",
+          "score": 0.06016491838879014
+        },
+        {
+          "document_key": "P07",
+          "score": 0.052998296154676584
+        },
+        {
+          "document_key": "P05",
+          "score": 0.05289864849641487
+        }
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A14",
+          "score": 0.302148386517364
+        },
+        {
+          "document_key": "B11",
+          "score": 0.2686780159148516
+        },
+        {
+          "document_key": "B09",
+          "score": 0.1401406400650805
+        },
+        {
+          "document_key": "A04",
+          "score": 0.12715537841564215
+        },
+        {
+          "document_key": "S11",
+          "score": 0.10408010508739993
+        },
+        {
+          "document_key": "S13",
+          "score": 0.0666404327049467
+        }
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A07",
+          "score": 0.2370286565755827
+        },
+        {
+          "document_key": "A12",
+          "score": 0.07467700115472335
+        },
+        {
+          "document_key": "B07",
+          "score": 0.06631283288000822
+        },
+        {
+          "document_key": "B13",
+          "score": 0.06202119413506049
+        },
+        {
+          "document_key": "B09",
+          "score": 0.05988262233564757
+        },
+        {
+          "document_key": "S13",
+          "score": 0.05975946951727989
+        },
+        {
+          "document_key": "A03",
+          "score": 0.059616134136877455
+        },
+        {
+          "document_key": "B10",
+          "score": 0.05648970843003647
+        },
+        {
+          "document_key": "S04",
+          "score": 0.0483978392481235
+        },
+        {
+          "document_key": "B14",
+          "score": 0.04725184842861687
+        }
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S01",
+          "score": 0.3013664597802991
+        },
+        {
+          "document_key": "S02",
+          "score": 0.11435916330169801
+        },
+        {
+          "document_key": "B08",
+          "score": 0.08906252493199014
+        },
+        {
+          "document_key": "P12",
+          "score": 0.0847034956624759
+        },
+        {
+          "document_key": "O11",
+          "score": 0.07281697246149438
+        },
+        {
+          "document_key": "S04",
+          "score": 0.06952787415855279
+        },
+        {
+          "document_key": "S14",
+          "score": 0.06908732245574702
+        },
+        {
+          "document_key": "S03",
+          "score": 0.06378273867771792
+        }
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S05",
+          "score": 0.2916498369106475
+        },
+        {
+          "document_key": "S13",
+          "score": 0.17421452708951157
+        },
+        {
+          "document_key": "S14",
+          "score": 0.10652717766066182
+        },
+        {
+          "document_key": "A12",
+          "score": 0.08424510733711903
+        },
+        {
+          "document_key": "B07",
+          "score": 0.07480926707581612
+        },
+        {
+          "document_key": "B13",
+          "score": 0.06996775548416602
+        },
+        {
+          "document_key": "B09",
+          "score": 0.06755517586790112
+        },
+        {
+          "document_key": "A03",
+          "score": 0.06725454345681983
+        },
+        {
+          "document_key": "B10",
+          "score": 0.06372753962456046
+        },
+        {
+          "document_key": "S04",
+          "score": 0.054598887198149176
+        }
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S03",
+          "score": 0.24861874669326645
+        }
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S04",
+          "score": 0.24095685280535503
+        }
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B10",
+          "score": 0.3848208517904003
+        },
+        {
+          "document_key": "S07",
+          "score": 0.23018753038899836
+        },
+        {
+          "document_key": "B07",
+          "score": 0.22354837751904175
+        },
+        {
+          "document_key": "P04",
+          "score": 0.07187810506851264
+        }
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E02",
+          "score": 0.4064044493594613
+        },
+        {
+          "document_key": "E01",
+          "score": 0.22776067484110588
+        },
+        {
+          "document_key": "E10",
+          "score": 0.14076978851857663
+        },
+        {
+          "document_key": "E12",
+          "score": 0.08624658173219736
+        }
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E04",
+          "score": 0.3146723632023885
+        },
+        {
+          "document_key": "E07",
+          "score": 0.1015466217515491
+        },
+        {
+          "document_key": "P15",
+          "score": 0.10060937877764348
+        },
+        {
+          "document_key": "E09",
+          "score": 0.09787582251031907
+        },
+        {
+          "document_key": "O12",
+          "score": 0.06390891050896307
+        },
+        {
+          "document_key": "O04",
+          "score": 0.06188493275323939
+        },
+        {
+          "document_key": "O01",
+          "score": 0.06147689865668029
+        },
+        {
+          "document_key": "E14",
+          "score": 0.05752628108918485
+        },
+        {
+          "document_key": "P09",
+          "score": 0.054076507847024086
+        }
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E05",
+          "score": 0.40872753518109983
+        }
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O01",
+          "score": 0.30876570856979735
+        },
+        {
+          "document_key": "O05",
+          "score": 0.17784479348111318
+        },
+        {
+          "document_key": "O09",
+          "score": 0.07695860721877604
+        },
+        {
+          "document_key": "A01",
+          "score": 0.07263958895467179
+        },
+        {
+          "document_key": "A11",
+          "score": 0.07192048554160813
+        },
+        {
+          "document_key": "O04",
+          "score": 0.06255583495670906
+        },
+        {
+          "document_key": "A03",
+          "score": 0.05990778049510682
+        },
+        {
+          "document_key": "A09",
+          "score": 0.05696972202124029
+        },
+        {
+          "document_key": "O08",
+          "score": 0.03640222002177158
+        },
+        {
+          "document_key": "E07",
+          "score": 0.03580625977736108
+        }
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O03",
+          "score": 0.37607838676907535
+        },
+        {
+          "document_key": "O09",
+          "score": 0.17885299819113143
+        },
+        {
+          "document_key": "O12",
+          "score": 0.141356061405007
+        },
+        {
+          "document_key": "O04",
+          "score": 0.1338688163537859
+        },
+        {
+          "document_key": "O10",
+          "score": 0.10065185327134951
+        },
+        {
+          "document_key": "O02",
+          "score": 0.08339228529102062
+        },
+        {
+          "document_key": "O07",
+          "score": 0.07257522008294236
+        },
+        {
+          "document_key": "O01",
+          "score": 0.07052744920386315
+        },
+        {
+          "document_key": "O08",
+          "score": 0.06994970812250638
+        },
+        {
+          "document_key": "O05",
+          "score": 0.06981477742940279
+        }
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "O02",
+          "score": 0.30642451150324357
+        },
+        {
+          "document_key": "O07",
+          "score": 0.2175694106505206
+        },
+        {
+          "document_key": "O12",
+          "score": 0.14830230008028514
+        },
+        {
+          "document_key": "O13",
+          "score": 0.13961426834132695
+        },
+        {
+          "document_key": "O14",
+          "score": 0.09546603271910524
+        },
+        {
+          "document_key": "P10",
+          "score": 0.08206319275029403
+        },
+        {
+          "document_key": "O04",
+          "score": 0.07282886757841976
+        },
+        {
+          "document_key": "S08",
+          "score": 0.042953113282753176
+        },
+        {
+          "document_key": "S12",
+          "score": 0.042634549868467944
+        },
+        {
+          "document_key": "T14",
+          "score": 0.04179561863910854
+        }
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T02",
+          "score": 0.3404309465976983
+        },
+        {
+          "document_key": "S05",
+          "score": 0.07811994834687663
+        },
+        {
+          "document_key": "P09",
+          "score": 0.07578048014107684
+        },
+        {
+          "document_key": "T08",
+          "score": 0.0712283758862836
+        }
+      ]
+    },
+    {
+      "query_id": "Q24",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T03",
+          "score": 0.33739224322920375
+        },
+        {
+          "document_key": "T14",
+          "score": 0.12329117491457166
+        },
+        {
+          "document_key": "T08",
+          "score": 0.09136156599452797
+        }
+      ]
+    },
+    {
+      "query_id": "Q25",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T05",
+          "score": 0.33545303416296673
+        },
+        {
+          "document_key": "S07",
+          "score": 0.0887020618041205
+        },
+        {
+          "document_key": "S04",
+          "score": 0.08617341945867156
+        },
+        {
+          "document_key": "S13",
+          "score": 0.0507016246570179
+        },
+        {
+          "document_key": "S14",
+          "score": 0.05057291949308179
+        },
+        {
+          "document_key": "O02",
+          "score": 0.05005192369436617
+        },
+        {
+          "document_key": "B10",
+          "score": 0.04792746684232041
+        },
+        {
+          "document_key": "T03",
+          "score": 0.04767262501812303
+        },
+        {
+          "document_key": "S03",
+          "score": 0.04668988742851728
+        },
+        {
+          "document_key": "S10",
+          "score": 0.04666692108438578
+        }
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T08",
+          "score": 0.4069439539828319
+        },
+        {
+          "document_key": "T13",
+          "score": 0.09455367535697241
+        },
+        {
+          "document_key": "O01",
+          "score": 0.014387834151326256
+        },
+        {
+          "document_key": "E06",
+          "score": 0.013382234980110786
+        },
+        {
+          "document_key": "O09",
+          "score": 0.01255235246168761
+        },
+        {
+          "document_key": "O13",
+          "score": 0.012295088516021613
+        },
+        {
+          "document_key": "O12",
+          "score": 0.012207274536582515
+        },
+        {
+          "document_key": "O03",
+          "score": 0.012117787924807692
+        },
+        {
+          "document_key": "E09",
+          "score": 0.012086966321525032
+        },
+        {
+          "document_key": "O07",
+          "score": 0.012083686041820025
+        }
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 0.3870711228518854
+        }
+      ]
+    },
+    {
+      "query_id": "Q28",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 0.16058477554065503
+        },
+        {
+          "document_key": "A05",
+          "score": 0.15843227563362455
+        },
+        {
+          "document_key": "O05",
+          "score": 0.10826275308779151
+        },
+        {
+          "document_key": "T01",
+          "score": 0.10096471914966358
+        },
+        {
+          "document_key": "T02",
+          "score": 0.09619957647902598
+        },
+        {
+          "document_key": "P04",
+          "score": 0.09574106637625253
+        }
+      ]
+    },
+    {
+      "query_id": "Q29",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P05",
+          "score": 0.290800744480628
+        },
+        {
+          "document_key": "O06",
+          "score": 0.14498872705548296
+        },
+        {
+          "document_key": "O01",
+          "score": 0.08912963088990984
+        },
+        {
+          "document_key": "B07",
+          "score": 0.08405285182775235
+        },
+        {
+          "document_key": "P02",
+          "score": 0.07847514358960407
+        }
+      ]
+    },
+    {
+      "query_id": "Q30",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P04",
+          "score": 0.2986949145934534
+        },
+        {
+          "document_key": "B14",
+          "score": 0.11780493980815857
+        },
+        {
+          "document_key": "E11",
+          "score": 0.07277002268151456
+        },
+        {
+          "document_key": "O03",
+          "score": 0.07086160586341012
+        },
+        {
+          "document_key": "B10",
+          "score": 0.06710916281948166
+        },
+        {
+          "document_key": "P14",
+          "score": 0.06584611553597076
+        },
+        {
+          "document_key": "S11",
+          "score": 0.06548689865469501
+        },
+        {
+          "document_key": "S10",
+          "score": 0.06534411709342748
+        },
+        {
+          "document_key": "P09",
+          "score": 0.06462262692828442
+        },
+        {
+          "document_key": "B13",
+          "score": 0.05068640940898334
+        }
+      ]
+    },
+    {
+      "query_id": "Q31",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "S06",
+          "score": 0.4024207269547164
+        },
+        {
+          "document_key": "S14",
+          "score": 0.18351118006503664
+        }
+      ]
+    },
+    {
+      "query_id": "Q32",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "A01",
+          "score": 0.22347289133235343
+        },
+        {
+          "document_key": "O09",
+          "score": 0.17735773974027852
+        },
+        {
+          "document_key": "A03",
+          "score": 0.15403847929675843
+        },
+        {
+          "document_key": "P10",
+          "score": 0.13290124417164156
+        },
+        {
+          "document_key": "A12",
+          "score": 0.12575430773445245
+        },
+        {
+          "document_key": "A08",
+          "score": 0.11858965810971024
+        },
+        {
+          "document_key": "A10",
+          "score": 0.11718023646678807
+        },
+        {
+          "document_key": "A11",
+          "score": 0.08565769673344201
+        },
+        {
+          "document_key": "O04",
+          "score": 0.0745043460048535
+        },
+        {
+          "document_key": "O01",
+          "score": 0.07401310666501233
+        }
+      ]
+    },
+    {
+      "query_id": "Q33",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "E13",
+          "score": 0.28699906761596894
+        },
+        {
+          "document_key": "E14",
+          "score": 0.1265221322138764
+        },
+        {
+          "document_key": "A14",
+          "score": 0.07594221514793612
+        },
+        {
+          "document_key": "E06",
+          "score": 0.07097089738968876
+        },
+        {
+          "document_key": "P04",
+          "score": 0.039311144727981875
+        },
+        {
+          "document_key": "B13",
+          "score": 0.03633578165290088
+        },
+        {
+          "document_key": "T14",
+          "score": 0.035437632623809764
+        },
+        {
+          "document_key": "S09",
+          "score": 0.03510033436907911
+        },
+        {
+          "document_key": "T11",
+          "score": 0.034712805892873205
+        },
+        {
+          "document_key": "A06",
+          "score": 0.03313689608943312
+        }
+      ]
+    },
+    {
+      "query_id": "Q34",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "P09",
+          "score": 0.1770221620960819
+        },
+        {
+          "document_key": "P03",
+          "score": 0.14610464488687946
+        },
+        {
+          "document_key": "P01",
+          "score": 0.1323389829077315
+        },
+        {
+          "document_key": "O06",
+          "score": 0.09213320070609553
+        },
+        {
+          "document_key": "B14",
+          "score": 0.09081960546234155
+        },
+        {
+          "document_key": "P13",
+          "score": 0.08867399385031094
+        },
+        {
+          "document_key": "P12",
+          "score": 0.08531683271663289
+        },
+        {
+          "document_key": "P06",
+          "score": 0.08268448437971056
+        },
+        {
+          "document_key": "P05",
+          "score": 0.0825147080953241
+        },
+        {
+          "document_key": "P11",
+          "score": 0.07875377908418833
+        }
+      ]
+    },
+    {
+      "query_id": "Q35",
+      "mode": "lemma",
+      "ranking": "tfidf",
+      "results": [
+        {
+          "document_key": "B07",
+          "score": 0.3657622951226991
+        },
+        {
+          "document_key": "B08",
+          "score": 0.14156988821425953
+        },
+        {
+          "document_key": "A12",
+          "score": 0.08002850284798836
+        },
+        {
+          "document_key": "B13",
+          "score": 0.06646575565065235
+        },
+        {
+          "document_key": "B09",
+          "score": 0.0641739295637244
+        },
+        {
+          "document_key": "S13",
+          "score": 0.06404195137066526
+        },
+        {
+          "document_key": "A03",
+          "score": 0.0638883442932334
+        },
+        {
+          "document_key": "B10",
+          "score": 0.06053787273284559
+        },
+        {
+          "document_key": "S04",
+          "score": 0.05186612419103485
+        },
+        {
+          "document_key": "B14",
+          "score": 0.050638009401413914
+        }
+      ]
+    },
+    {
+      "query_id": "Q01",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P01",
+          "score": 8.577266064671186
+        },
+        {
+          "document_key": "P11",
+          "score": 4.455655506462114
+        },
+        {
+          "document_key": "T10",
+          "score": 3.329645231370835
+        },
+        {
+          "document_key": "A02",
+          "score": 3.0423894888942944
+        },
+        {
+          "document_key": "P08",
+          "score": 2.641933476574312
+        },
+        {
+          "document_key": "S01",
+          "score": 2.5892059254745874
+        },
+        {
+          "document_key": "P03",
+          "score": 2.5720946879040336
+        },
+        {
+          "document_key": "T14",
+          "score": 2.0431723763254968
+        },
+        {
+          "document_key": "E10",
+          "score": 2.0325023878800903
+        },
+        {
+          "document_key": "T05",
+          "score": 1.980781552852407
+        }
+      ]
+    },
+    {
+      "query_id": "Q02",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P03",
+          "score": 7.420783193263151
+        },
+        {
+          "document_key": "S12",
+          "score": 5.411352744685238
+        },
+        {
+          "document_key": "E07",
+          "score": 3.520916434003852
+        },
+        {
+          "document_key": "P13",
+          "score": 3.2438611811188123
+        },
+        {
+          "document_key": "T11",
+          "score": 3.090709934660397
+        },
+        {
+          "document_key": "P10",
+          "score": 3.0344825918486635
+        },
+        {
+          "document_key": "P08",
+          "score": 2.641933476574312
+        },
+        {
+          "document_key": "O11",
+          "score": 2.064852003518453
+        },
+        {
+          "document_key": "E08",
+          "score": 2.0114932842434308
+        },
+        {
+          "document_key": "S08",
+          "score": 1.9707516584703797
+        }
+      ]
+    },
+    {
+      "query_id": "Q03",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B02",
+          "score": 8.165512276816456
+        },
+        {
+          "document_key": "B14",
+          "score": 7.44168484844371
+        },
+        {
+          "document_key": "B07",
+          "score": 5.031787085007916
+        },
+        {
+          "document_key": "B09",
+          "score": 4.915448914314661
+        },
+        {
+          "document_key": "B10",
+          "score": 4.767444960741411
+        },
+        {
+          "document_key": "B03",
+          "score": 4.5603707841186365
+        },
+        {
+          "document_key": "B05",
+          "score": 4.523096697471531
+        },
+        {
+          "document_key": "B06",
+          "score": 4.354703286202037
+        },
+        {
+          "document_key": "B11",
+          "score": 4.012989067988458
+        },
+        {
+          "document_key": "S04",
+          "score": 3.869058116754675
+        }
+      ]
+    },
+    {
+      "query_id": "Q04",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B15",
+          "score": 4.7965210661913025
+        },
+        {
+          "document_key": "B04",
+          "score": 4.5972624239711095
+        },
+        {
+          "document_key": "B03",
+          "score": 4.589169586130458
+        },
+        {
+          "document_key": "B07",
+          "score": 3.5756668458910914
+        },
+        {
+          "document_key": "B08",
+          "score": 2.6535484292893217
+        },
+        {
+          "document_key": "B09",
+          "score": 2.6401119095251713
+        },
+        {
+          "document_key": "B10",
+          "score": 2.5128701058005793
+        }
+      ]
+    },
+    {
+      "query_id": "Q05",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B04",
+          "score": 14.887174196046704
+        },
+        {
+          "document_key": "B15",
+          "score": 4.7965210661913025
+        },
+        {
+          "document_key": "B03",
+          "score": 4.589169586130458
+        },
+        {
+          "document_key": "B07",
+          "score": 3.5756668458910914
+        },
+        {
+          "document_key": "O01",
+          "score": 3.4139452642345787
+        },
+        {
+          "document_key": "P03",
+          "score": 3.1879500119249857
+        },
+        {
+          "document_key": "T12",
+          "score": 2.799584297216972
+        },
+        {
+          "document_key": "E14",
+          "score": 2.7713751618378524
+        },
+        {
+          "document_key": "O09",
+          "score": 2.757482705905414
+        },
+        {
+          "document_key": "E02",
+          "score": 2.743728836535074
+        }
+      ]
+    },
+    {
+      "query_id": "Q06",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B01",
+          "score": 9.619539356118327
+        },
+        {
+          "document_key": "T02",
+          "score": 5.425869084436524
+        },
+        {
+          "document_key": "A14",
+          "score": 4.191881163595995
+        },
+        {
+          "document_key": "B12",
+          "score": 3.2810343806324775
+        },
+        {
+          "document_key": "A02",
+          "score": 3.0960659742562147
+        },
+        {
+          "document_key": "A04",
+          "score": 2.9496714162922357
+        }
+      ]
+    },
+    {
+      "query_id": "Q07",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A02",
+          "score": 7.69872921778069
+        },
+        {
+          "document_key": "A09",
+          "score": 7.19850042688276
+        },
+        {
+          "document_key": "A03",
+          "score": 4.853290450378145
+        },
+        {
+          "document_key": "A11",
+          "score": 4.804387787406002
+        },
+        {
+          "document_key": "A08",
+          "score": 4.663419329350957
+        },
+        {
+          "document_key": "A13",
+          "score": 4.640724941491091
+        },
+        {
+          "document_key": "S14",
+          "score": 3.5896894432921886
+        },
+        {
+          "document_key": "S06",
+          "score": 3.179250675539193
+        },
+        {
+          "document_key": "S07",
+          "score": 2.8255086565775622
+        },
+        {
+          "document_key": "O11",
+          "score": 2.140871747763596
+        }
+      ]
+    },
+    {
+      "query_id": "Q08",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A03",
+          "score": 8.636013549089736
+        },
+        {
+          "document_key": "A10",
+          "score": 6.328391973009062
+        },
+        {
+          "document_key": "A08",
+          "score": 4.961476336948923
+        },
+        {
+          "document_key": "A13",
+          "score": 2.6330785439725037
+        },
+        {
+          "document_key": "B09",
+          "score": 2.3583562800484525
+        },
+        {
+          "document_key": "B01",
+          "score": 2.3502136905880886
+        },
+        {
+          "document_key": "A12",
+          "score": 2.3502136905880886
+        },
+        {
+          "document_key": "A01",
+          "score": 2.3025149585705456
+        },
+        {
+          "document_key": "E07",
+          "score": 1.7773918048494728
+        },
+        {
+          "document_key": "E10",
+          "score": 1.7773918048494728
+        }
+      ]
+    },
+    {
+      "query_id": "Q09",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A04",
+          "score": 9.431540508618511
+        },
+        {
+          "document_key": "A05",
+          "score": 6.786807675047859
+        },
+        {
+          "document_key": "A13",
+          "score": 4.50349267686773
+        },
+        {
+          "document_key": "A14",
+          "score": 4.13644982328815
+        },
+        {
+          "document_key": "B11",
+          "score": 3.3237699208670404
+        },
+        {
+          "document_key": "O13",
+          "score": 2.5130284233103417
+        },
+        {
+          "document_key": "P05",
+          "score": 2.3578205064994893
+        },
+        {
+          "document_key": "P07",
+          "score": 2.313849320244908
+        }
+      ]
+    },
+    {
+      "query_id": "Q10",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A14",
+          "score": 9.568664228525922
+        },
+        {
+          "document_key": "B11",
+          "score": 8.651211289318528
+        },
+        {
+          "document_key": "B09",
+          "score": 4.34532301910379
+        },
+        {
+          "document_key": "A04",
+          "score": 4.190833107900013
+        },
+        {
+          "document_key": "S11",
+          "score": 3.8516949732216035
+        },
+        {
+          "document_key": "S13",
+          "score": 2.813905316817489
+        }
+      ]
+    },
+    {
+      "query_id": "Q11",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A07",
+          "score": 7.1006240682691315
+        },
+        {
+          "document_key": "A12",
+          "score": 2.382386280343404
+        },
+        {
+          "document_key": "B07",
+          "score": 2.264410043003956
+        },
+        {
+          "document_key": "S13",
+          "score": 2.130528070448224
+        },
+        {
+          "document_key": "B13",
+          "score": 2.1249033098493277
+        },
+        {
+          "document_key": "A03",
+          "score": 2.1249033098493277
+        },
+        {
+          "document_key": "B09",
+          "score": 2.119308170662658
+        },
+        {
+          "document_key": "B10",
+          "score": 2.0649357992021806
+        },
+        {
+          "document_key": "S04",
+          "score": 1.8462366550172888
+        },
+        {
+          "document_key": "A06",
+          "score": 1.8273739092221077
+        }
+      ]
+    },
+    {
+      "query_id": "Q12",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S01",
+          "score": 9.276423543736717
+        },
+        {
+          "document_key": "S02",
+          "score": 3.7724507468352617
+        },
+        {
+          "document_key": "B08",
+          "score": 3.431320112191257
+        },
+        {
+          "document_key": "P12",
+          "score": 3.2183856778692457
+        },
+        {
+          "document_key": "O11",
+          "score": 2.918407250311262
+        },
+        {
+          "document_key": "S14",
+          "score": 2.785408309575007
+        },
+        {
+          "document_key": "S04",
+          "score": 2.757482705905414
+        },
+        {
+          "document_key": "S03",
+          "score": 2.743728836535074
+        }
+      ]
+    },
+    {
+      "query_id": "Q13",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S05",
+          "score": 7.185820279309713
+        },
+        {
+          "document_key": "S13",
+          "score": 5.579400789514433
+        },
+        {
+          "document_key": "S14",
+          "score": 3.4139452642345787
+        },
+        {
+          "document_key": "A12",
+          "score": 2.382386280343404
+        },
+        {
+          "document_key": "B07",
+          "score": 2.264410043003956
+        },
+        {
+          "document_key": "B13",
+          "score": 2.1249033098493277
+        },
+        {
+          "document_key": "A03",
+          "score": 2.1249033098493277
+        },
+        {
+          "document_key": "B09",
+          "score": 2.119308170662658
+        },
+        {
+          "document_key": "B10",
+          "score": 2.0649357992021806
+        },
+        {
+          "document_key": "S04",
+          "score": 1.8462366550172888
+        }
+      ]
+    },
+    {
+      "query_id": "Q14",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S03",
+          "score": 9.999156943635775
+        }
+      ]
+    },
+    {
+      "query_id": "Q15",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S04",
+          "score": 5.808789825953586
+        }
+      ]
+    },
+    {
+      "query_id": "Q16",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B10",
+          "score": 10.832858662703705
+        },
+        {
+          "document_key": "S07",
+          "score": 7.8345965818697785
+        },
+        {
+          "document_key": "B07",
+          "score": 7.7352258597438865
+        },
+        {
+          "document_key": "P04",
+          "score": 2.894918029409493
+        }
+      ]
+    },
+    {
+      "query_id": "Q17",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E02",
+          "score": 12.253292087754303
+        },
+        {
+          "document_key": "E01",
+          "score": 6.306486559753368
+        },
+        {
+          "document_key": "E10",
+          "score": 4.770952571420179
+        },
+        {
+          "document_key": "E12",
+          "score": 3.699383259571787
+        }
+      ]
+    },
+    {
+      "query_id": "Q18",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E04",
+          "score": 9.81318363938274
+        },
+        {
+          "document_key": "E09",
+          "score": 3.699383259571787
+        },
+        {
+          "document_key": "E07",
+          "score": 3.511930769321394
+        },
+        {
+          "document_key": "P15",
+          "score": 3.438925806626324
+        },
+        {
+          "document_key": "O12",
+          "score": 2.5917706318985076
+        },
+        {
+          "document_key": "O04",
+          "score": 2.5783060334610384
+        },
+        {
+          "document_key": "O01",
+          "score": 2.5130284233103417
+        },
+        {
+          "document_key": "E14",
+          "score": 2.5003675509309655
+        },
+        {
+          "document_key": "P09",
+          "score": 2.3246876424398835
+        }
+      ]
+    },
+    {
+      "query_id": "Q19",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E05",
+          "score": 13.870682286643618
+        }
+      ]
+    },
+    {
+      "query_id": "Q20",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "O01",
+          "score": 8.008369683625538
+        },
+        {
+          "document_key": "O05",
+          "score": 5.958550221813893
+        },
+        {
+          "document_key": "A11",
+          "score": 2.4440669351277773
+        },
+        {
+          "document_key": "O09",
+          "score": 2.4376651113692245
+        },
+        {
+          "document_key": "A01",
+          "score": 2.4061525445386343
+        },
+        {
+          "document_key": "O04",
+          "score": 2.187442252686001
+        },
+        {
+          "document_key": "A03",
+          "score": 2.157022263773966
+        },
+        {
+          "document_key": "A09",
+          "score": 2.1347567808146333
+        },
+        {
+          "document_key": "E07",
+          "score": 1.6200227354252459
+        },
+        {
+          "document_key": "E13",
+          "score": 1.6200227354252459
+        }
+      ]
+    },
+    {
+      "query_id": "Q21",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "O03",
+          "score": 13.212118128918801
+        },
+        {
+          "document_key": "O09",
+          "score": 6.685960998330786
+        },
+        {
+          "document_key": "O04",
+          "score": 6.029688520728097
+        },
+        {
+          "document_key": "O12",
+          "score": 6.012319432169415
+        },
+        {
+          "document_key": "O10",
+          "score": 5.128410776728959
+        },
+        {
+          "document_key": "O02",
+          "score": 3.258052531849526
+        },
+        {
+          "document_key": "O08",
+          "score": 2.9647024100306343
+        },
+        {
+          "document_key": "P15",
+          "score": 2.955025458556508
+        },
+        {
+          "document_key": "O05",
+          "score": 2.923329498261738
+        },
+        {
+          "document_key": "O07",
+          "score": 2.923329498261738
+        }
+      ]
+    },
+    {
+      "query_id": "Q22",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "O02",
+          "score": 7.753915144487304
+        },
+        {
+          "document_key": "O07",
+          "score": 6.135325774091736
+        },
+        {
+          "document_key": "O12",
+          "score": 4.980016304808668
+        },
+        {
+          "document_key": "O13",
+          "score": 4.82871530701996
+        },
+        {
+          "document_key": "O14",
+          "score": 2.8012573207475007
+        },
+        {
+          "document_key": "P10",
+          "score": 2.571305625330478
+        },
+        {
+          "document_key": "O04",
+          "score": 2.325496023792729
+        },
+        {
+          "document_key": "T14",
+          "score": 1.731306891948583
+        },
+        {
+          "document_key": "S12",
+          "score": 1.7222655478375362
+        },
+        {
+          "document_key": "T11",
+          "score": 1.687025174911606
+        }
+      ]
+    },
+    {
+      "query_id": "Q23",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T02",
+          "score": 11.394706690276246
+        },
+        {
+          "document_key": "T08",
+          "score": 3.3486323096527704
+        },
+        {
+          "document_key": "S05",
+          "score": 3.249408090006853
+        },
+        {
+          "document_key": "P09",
+          "score": 3.1580846018756716
+        }
+      ]
+    },
+    {
+      "query_id": "Q24",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T03",
+          "score": 6.374632152525335
+        },
+        {
+          "document_key": "T14",
+          "score": 3.539400120858088
+        },
+        {
+          "document_key": "T08",
+          "score": 3.0440165613341583
+        }
+      ]
+    },
+    {
+      "query_id": "Q25",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T05",
+          "score": 10.045219112251083
+        },
+        {
+          "document_key": "S07",
+          "score": 3.178361078410937
+        },
+        {
+          "document_key": "S04",
+          "score": 3.1236809563290038
+        },
+        {
+          "document_key": "T03",
+          "score": 2.34599401646392
+        },
+        {
+          "document_key": "S13",
+          "score": 2.3219925771603256
+        },
+        {
+          "document_key": "S14",
+          "score": 2.2984772730408665
+        },
+        {
+          "document_key": "S03",
+          "score": 2.2640839953281198
+        },
+        {
+          "document_key": "S10",
+          "score": 2.2640839953281198
+        },
+        {
+          "document_key": "O02",
+          "score": 2.230704830937215
+        },
+        {
+          "document_key": "B10",
+          "score": 2.1877007589898767
+        }
+      ]
+    },
+    {
+      "query_id": "Q26",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T08",
+          "score": 14.043395176933442
+        },
+        {
+          "document_key": "T13",
+          "score": 3.880063327367258
+        },
+        {
+          "document_key": "O01",
+          "score": 0.02914055152981081
+        },
+        {
+          "document_key": "E06",
+          "score": 0.029041268111948158
+        },
+        {
+          "document_key": "E09",
+          "score": 0.028102132802268392
+        },
+        {
+          "document_key": "P02",
+          "score": 0.027767740379406127
+        },
+        {
+          "document_key": "T03",
+          "score": 0.027728981176872055
+        },
+        {
+          "document_key": "B15",
+          "score": 0.027601434921017933
+        },
+        {
+          "document_key": "O03",
+          "score": 0.027559179850028485
+        },
+        {
+          "document_key": "O13",
+          "score": 0.027559179850028485
+        }
+      ]
+    },
+    {
+      "query_id": "Q27",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 13.324515829736228
+        }
+      ]
+    },
+    {
+      "query_id": "Q28",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "T09",
+          "score": 3.7985006850492553
+        },
+        {
+          "document_key": "A05",
+          "score": 3.6353306546306823
+        },
+        {
+          "document_key": "T02",
+          "score": 2.8877658382022307
+        },
+        {
+          "document_key": "O05",
+          "score": 2.813905316817489
+        },
+        {
+          "document_key": "T01",
+          "score": 2.799584297216972
+        },
+        {
+          "document_key": "P04",
+          "score": 2.552739199106689
+        }
+      ]
+    },
+    {
+      "query_id": "Q29",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P05",
+          "score": 9.620013747737893
+        },
+        {
+          "document_key": "O06",
+          "score": 4.671775441409789
+        },
+        {
+          "document_key": "O01",
+          "score": 3.4139452642345787
+        },
+        {
+          "document_key": "B07",
+          "score": 3.362860674908361
+        },
+        {
+          "document_key": "P02",
+          "score": 3.2183856778692457
+        }
+      ]
+    },
+    {
+      "query_id": "Q30",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P04",
+          "score": 10.41281705283383
+        },
+        {
+          "document_key": "B14",
+          "score": 3.9214934910599974
+        },
+        {
+          "document_key": "E11",
+          "score": 3.0636160382315296
+        },
+        {
+          "document_key": "S11",
+          "score": 3.000607121717876
+        },
+        {
+          "document_key": "O03",
+          "score": 2.955025458556508
+        },
+        {
+          "document_key": "S10",
+          "score": 2.9108079183456748
+        },
+        {
+          "document_key": "P14",
+          "score": 2.853869397129821
+        },
+        {
+          "document_key": "B10",
+          "score": 2.812606204265714
+        },
+        {
+          "document_key": "P09",
+          "score": 2.733558881738612
+        },
+        {
+          "document_key": "T14",
+          "score": 2.076317823394564
+        }
+      ]
+    },
+    {
+      "query_id": "Q31",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "S06",
+          "score": 12.129918176278569
+        },
+        {
+          "document_key": "S14",
+          "score": 7.511159801437766
+        }
+      ]
+    },
+    {
+      "query_id": "Q32",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "A01",
+          "score": 5.933439456483239
+        },
+        {
+          "document_key": "O09",
+          "score": 5.051308111982431
+        },
+        {
+          "document_key": "A03",
+          "score": 4.810570693063288
+        },
+        {
+          "document_key": "A10",
+          "score": 4.232346648010596
+        },
+        {
+          "document_key": "A12",
+          "score": 4.189700731013641
+        },
+        {
+          "document_key": "A08",
+          "score": 4.0667681789596
+        },
+        {
+          "document_key": "P10",
+          "score": 3.551312115209081
+        },
+        {
+          "document_key": "A11",
+          "score": 2.4440669351277773
+        },
+        {
+          "document_key": "O04",
+          "score": 2.187442252686001
+        },
+        {
+          "document_key": "O05",
+          "score": 2.1645476642577317
+        }
+      ]
+    },
+    {
+      "query_id": "Q33",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "E13",
+          "score": 15.121350114261201
+        },
+        {
+          "document_key": "E14",
+          "score": 5.311873253086146
+        },
+        {
+          "document_key": "A14",
+          "score": 4.681107402153414
+        },
+        {
+          "document_key": "E06",
+          "score": 3.934903035115001
+        },
+        {
+          "document_key": "P04",
+          "score": 2.205099186218384
+        },
+        {
+          "document_key": "T14",
+          "score": 2.076317823394564
+        },
+        {
+          "document_key": "S09",
+          "score": 2.0472410223636333
+        },
+        {
+          "document_key": "T11",
+          "score": 2.040098625718582
+        },
+        {
+          "document_key": "B13",
+          "score": 2.033005892470697
+        },
+        {
+          "document_key": "A06",
+          "score": 1.991464009694655
+        }
+      ]
+    },
+    {
+      "query_id": "Q34",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "P09",
+          "score": 3.4407372173954216
+        },
+        {
+          "document_key": "P03",
+          "score": 2.9998204790780933
+        },
+        {
+          "document_key": "P01",
+          "score": 2.8946079947355927
+        },
+        {
+          "document_key": "O06",
+          "score": 2.2984772730408665
+        },
+        {
+          "document_key": "P13",
+          "score": 2.1982955786084224
+        },
+        {
+          "document_key": "B14",
+          "score": 2.1982955786084224
+        },
+        {
+          "document_key": "P12",
+          "score": 2.1668145690441265
+        },
+        {
+          "document_key": "P05",
+          "score": 2.1565203154208508
+        },
+        {
+          "document_key": "P11",
+          "score": 2.146323412611239
+        },
+        {
+          "document_key": "P06",
+          "score": 2.116303192790113
+        }
+      ]
+    },
+    {
+      "query_id": "Q35",
+      "mode": "lemma",
+      "ranking": "bm25",
+      "results": [
+        {
+          "document_key": "B07",
+          "score": 8.827198391788203
+        },
+        {
+          "document_key": "B08",
+          "score": 5.14011136560364
+        },
+        {
+          "document_key": "A12",
+          "score": 2.382386280343404
+        },
+        {
+          "document_key": "S13",
+          "score": 2.130528070448224
+        },
+        {
+          "document_key": "B13",
+          "score": 2.1249033098493277
+        },
+        {
+          "document_key": "A03",
+          "score": 2.1249033098493277
+        },
+        {
+          "document_key": "B09",
+          "score": 2.119308170662658
+        },
+        {
+          "document_key": "B10",
+          "score": 2.0649357992021806
+        },
+        {
+          "document_key": "S04",
+          "score": 1.8462366550172888
+        },
+        {
+          "document_key": "A06",
+          "score": 1.8273739092221077
+        }
+      ]
+    }
+  ]
+}

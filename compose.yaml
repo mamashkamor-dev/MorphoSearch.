@@ -1,0 +1,52 @@
+name: morphosearch
+
+services:
+  db:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-morphosearch}
+      POSTGRES_USER: ${POSTGRES_USER:-morpho}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-morpho}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      MS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-morpho}:${POSTGRES_PASSWORD:-morpho}@db:5432/${POSTGRES_DB:-morphosearch}
+      MS_TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-morpho}:${POSTGRES_PASSWORD:-morpho}@db:5432/morphosearch_test
+      MS_TEST_DATA_DIR: /app/data
+      MS_STORAGE_DIR: /app/storage
+      MS_DATA_DIR: /app/data
+      MS_RESULTS_DIR: /app/evaluation
+      MS_MAX_FILE_MB: ${MS_MAX_FILE_MB:-20}
+      MS_MAX_REQUEST_MB: ${MS_MAX_REQUEST_MB:-100}
+    volumes:
+      - storage:/app/storage
+      - ./evaluation:/app/evaluation
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "127.0.0.1:${MS_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  storage:
