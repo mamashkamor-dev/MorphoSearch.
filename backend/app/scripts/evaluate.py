@@ -1,6 +1,6 @@
-"""Runs the retrieval quality experiment and writes CSV/JSON results.
+"""Прогон оценки качества, результаты в CSV/JSON.
 
-Usage: python -m app.scripts.evaluate [--out /app/evaluation]
+Запуск: python -m app.scripts.evaluate [--out /app/evaluation]
 """
 
 import argparse

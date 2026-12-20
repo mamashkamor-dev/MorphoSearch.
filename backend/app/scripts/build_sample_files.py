@@ -1,8 +1,7 @@
-"""Renders the DOCX/PDF files of the demo corpus and the manual-import samples.
+"""Генерирует DOCX/PDF для демо-корпуса и примеры для ручного импорта.
 
-The corpus texts live in data/demo/documents.jsonl; entries with a "file" field are imported
-from the rendered file by the real extractors, so the file is regenerated from "body".
-Usage: python -m app.scripts.build_sample_files [data_dir]
+Тексты берутся из data/demo/documents.jsonl (поле body), файлы потом импортируются обычным путём.
+Запуск: python -m app.scripts.build_sample_files [data_dir]
 """
 
 import html
@@ -58,7 +57,7 @@ def write_pdf(path: Path, title: str, body: str, heading: bool = True) -> None:
 
 
 def write_scanned_pdf(path: Path) -> None:
-    """A PDF with only a raster image: the importer must report a missing text layer."""
+    # PDF только с картинкой (как скан) — для проверки, что импорт выдаёт ошибку
     pdf = pymupdf.open()
     page = pdf.new_page(width=595, height=842)
     pixmap = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, 400, 120), False)
@@ -122,7 +121,7 @@ def build(data_dir: Path) -> None:
         if not item.get("file"):
             continue
         path = demo / item["file"]
-        # The title is stored as metadata only, so file-based and inline corpus entries index it once.
+        # заголовок в сам файл не пишем, иначе он попадёт в индекс два раза
         (write_docx if path.suffix == ".docx" else write_pdf)(path, item["title"], item["body"], heading=False)
 
     imports = demo / "sample_files" / "import"

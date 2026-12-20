@@ -1,9 +1,7 @@
-"""Disjunctive faceting: OR inside a facet, AND between facets.
-
-The count of a facet value is taken over the query candidates that satisfy all selected
-facets except the facet being counted, so already selected values of the same facet do not
-hide their alternatives. The empty string denotes a missing value ("Не указан").
-"""
+# Фильтры (фасеты) по категории, типу файла, году и автору.
+# Внутри одного фасета значения объединяются через ИЛИ, разные фасеты — через И.
+# Счётчики считаем без учёта фильтра по самому фасету, иначе после выбора одной категории
+# остальные показывали бы 0. Пустая строка — значение «Не указан».
 
 from collections import Counter
 from dataclasses import dataclass
@@ -43,6 +41,7 @@ def matches(meta: DocMeta, filters: Filters, skip: str | None = None) -> bool:
 
 
 def _sort_key(field: str):
+    # «Не указан» всегда в конце; годы — по убыванию
     if field == "year":
         return lambda item: (item[0] == "", -int(item[0]) if item[0] else 0)
     return lambda item: (item[0] == "", -item[1], item[0])
@@ -58,7 +57,7 @@ def compute_facets(candidates: list[DocMeta], filters: Filters) -> dict[str, lis
         items = sorted(counts.items(), key=_sort_key(field))
         if field == "author" and len(items) > AUTHOR_LIMIT:
             head = items[:AUTHOR_LIMIT]
-            head += [i for i in items[AUTHOR_LIMIT:] if i[0] in selected]
+            head += [i for i in items[AUTHOR_LIMIT:] if i[0] in selected]  # выбранных не обрезаем
             items = head
         facets[field] = [{"value": v, "count": c, "selected": v in selected} for v, c in items]
     return facets

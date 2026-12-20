@@ -1,4 +1,4 @@
-"""Document lifecycle: import, metadata edits, re-indexing and deletion."""
+# Работа с документами: импорт, правка метаданных, переиндексация, удаление
 
 import logging
 import uuid

@@ -1,14 +1,8 @@
-"""Text normalization pipeline shared by indexing and query processing.
-
-Rules (see docs/TECHNICAL_PASSPORT.md):
-  * document text is stored in Unicode NFC, so token offsets are offsets in the stored text
-    measured in Unicode code points;
-  * a token is a maximal run of letters/digits, optionally joined by single hyphens
-    (TOKEN_RE), underscores split tokens; runs longer than MAX_TOKEN_LENGTH are skipped;
-  * the normalized form is the lower-cased token with "ё" folded to "е";
-  * the lemma is the user override for the normalized form if present, otherwise the
-    normal form of the most probable pymorphy3 parse (also with "ё" folded).
-"""
+# Обработка текста: разбиваем на слова (токены), приводим к нижнему регистру, ё -> е,
+# и находим лемму (начальную форму) через pymorphy3.
+# Одна и та же обработка используется и при индексации, и для запроса пользователя.
+# Режим surface — только регистр и ё, режим lemma — ещё и лемматизация.
+# Стоп-слова специально не выкидываем (см. замеры с союзом «и»).
 
 import importlib.metadata
 import re
@@ -19,11 +13,13 @@ from functools import lru_cache
 
 import pymorphy3
 
+# слово — это буквы и цифры; слова через дефис ("что-то") считаем одним токеном
 TOKEN_RE = re.compile(r"[^\W_]+(?:[-‐][^\W_]+)*")
 MODES = ("surface", "lemma")
-CACHE_SIZE = 200_000
+CACHE_SIZE = 200_000  # LRU-кэш лемм
 MAX_TOKEN_LENGTH = 100
 
+# переводим внутренние названия анализаторов pymorphy в понятные метки для интерфейса
 _METHOD_LABELS = {
     "DictionaryAnalyzer": "dictionary",
     "LatinAnalyzer": "latin",
@@ -155,6 +151,7 @@ _instance_lock = threading.Lock()
 def get_morphology() -> Morphology:
     global _instance
     if _instance is None:
+        # словари pymorphy загружаются долго, поэтому создаём анализатор один раз
         with _instance_lock:
             if _instance is None:
                 _instance = Morphology()

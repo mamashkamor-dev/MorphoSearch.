@@ -1,4 +1,4 @@
-"""Demo corpus (data/demo) loading into the user collection or the evaluation scope."""
+# Загрузка демонстрационных документов из data/demo
 
 import hashlib
 import json
@@ -96,7 +96,7 @@ def set_setting(session: Session, key: str, value: str) -> None:
 
 
 def ensure_eval_corpus(session: Session, morph: Morphology, progress=None) -> dict:
-    """Keeps an isolated copy of the demo corpus in the evaluation scope, reloading it if files changed."""
+    # для оценки качества держим отдельную копию корпуса; перезагружаем, только если файлы изменились
     checksum = corpus_checksum()
     manifest_keys = {item["key"] for item in load_manifest()}
     docs = list(session.scalars(select(Document).where(Document.dataset_scope == EVAL_SCOPE)))

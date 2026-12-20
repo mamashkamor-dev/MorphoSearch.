@@ -14,7 +14,7 @@ def _ready(scope: str):
 
 def fetch_postings(session: Session, scope: str, mode: str, terms: Collection[str],
                    only_ids: Collection[int] | None = None) -> tuple[dict[str, int], dict[int, dict[str, int]]]:
-    """Returns df per query term (over the scope) and tf maps of documents containing any term."""
+    # df — в скольких документах встречается слово; tf — сколько раз в конкретном документе
     if not terms:
         return {}, {}
     stmt = (
@@ -33,6 +33,7 @@ def fetch_postings(session: Session, scope: str, mode: str, terms: Collection[st
 
 
 def select_candidates(doc_tf: dict[int, dict[str, int]], terms: Collection[str], operator: str) -> set[int]:
+    # AND — пересечение (нужны все термы запроса), OR — объединение (хотя бы один)
     if operator == "and":
         required = set(terms)
         return {doc_id for doc_id, tfs in doc_tf.items() if required <= tfs.keys()}

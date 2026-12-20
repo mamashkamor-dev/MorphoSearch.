@@ -1,9 +1,4 @@
-"""Snippets and highlight ranges.
-
-Offsets are Unicode code point indices into plain text (Python str indices); the client
-converts strings with Array.from() so characters outside the BMP keep the same indexing.
-Highlights mark tokens whose term (in the active mode) is one of the query terms.
-"""
+# Сниппет — кусок текста с найденными словами для выдачи, и позиции слов для подсветки.
 
 from dataclasses import dataclass
 
@@ -45,6 +40,7 @@ def _word_end(text: str, index: int) -> int:
 
 
 def _window(text: str, anchor: int, ranges: list[tuple[int, int]]) -> tuple[int, int]:
+    # оставляем немного текста перед найденным словом и не режем слова пополам
     start = _word_start(text, max(0, anchor - LEAD_CONTEXT))
     if start > anchor:
         start = _word_start(text, max(0, anchor - LEAD_CONTEXT - 40))
@@ -67,6 +63,7 @@ def make_snippet(text: str, ranges: list[tuple[int, int]]) -> Snippet:
         if end < SNIPPET_MIN:
             end = min(len(text), SNIPPET_TARGET)
         return Snippet(text[start:end].strip(), [], False, end < len(text))
+    # выбираем кусок, в который попало больше всего найденных слов
     best: tuple[int, int, int] | None = None
     for anchor, _ in ranges:
         start, end = _window(text, anchor, ranges)

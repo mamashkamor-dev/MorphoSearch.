@@ -1,6 +1,6 @@
-"""Runs index build and query latency measurements on synthetic corpora.
+"""Замеры производительности на синтетике.
 
-Usage: python -m app.scripts.benchmark [--profile quick|full] [--repetitions 5] [--out /app/evaluation]
+Запуск: python -m app.scripts.benchmark [--profile quick|full] [--repetitions 5] [--out /app/evaluation]
 """
 
 import argparse

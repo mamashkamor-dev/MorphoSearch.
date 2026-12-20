@@ -3,10 +3,8 @@ export interface Segment {
   marked: boolean;
 }
 
-/**
- * Splits text into plain and highlighted segments. Ranges are Unicode code point offsets
- * (the backend contract), so the string is indexed through Array.from, not UTF-16 units.
- */
+// Делит текст на обычные и подсвеченные куски по позициям, которые прислал сервер.
+// Array.from нужен, чтобы позиции совпадали с питоновскими (иначе ломается на эмодзи)
 export function splitByRanges(text: string, ranges: [number, number][]): Segment[] {
   const chars = Array.from(text);
   const sorted = [...ranges]
@@ -15,7 +13,7 @@ export function splitByRanges(text: string, ranges: [number, number][]): Segment
   const segments: Segment[] = [];
   let cursor = 0;
   for (const [start, end] of sorted) {
-    if (start < cursor) continue;
+    if (start < cursor) continue; // пересекающиеся диапазоны пропускаем
     if (start > cursor) segments.push({ text: chars.slice(cursor, start).join(""), marked: false });
     segments.push({ text: chars.slice(start, end).join(""), marked: true });
     cursor = end;

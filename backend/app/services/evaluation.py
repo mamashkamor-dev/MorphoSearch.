@@ -1,10 +1,6 @@
-"""Retrieval quality evaluation on the isolated evaluation scope.
-
-Binary relevance: grade >= 2. Ranked lists shorter than K are padded with non-relevant
-positions. A query without relevant documents gets Recall = RR = nDCG = 0 (the bundled query
-set has at least one relevant document per query). Averages are macro-averages over all
-queries, computed on unrounded values; queries with an empty result list are kept.
-"""
+# Оценка качества поиска: прогоняем тестовые запросы в 4 конфигурациях
+# (словоформы/леммы x TF-IDF/BM25) и сравниваем выдачу с ручной разметкой.
+# Документ считаем релевантным, если его оценка >= 2.
 
 import csv
 import io
@@ -31,10 +27,12 @@ RELEVANT_GRADE = 2
 CONFIGURATIONS = [("surface", "tfidf"), ("surface", "bm25"), ("lemma", "tfidf"), ("lemma", "bm25")]
 
 
+# P@k — какая доля из первых k результатов релевантна
 def precision_at_k(ranked: list[str], grades: dict[str, int], k: int = K) -> float:
     return sum(1 for d in ranked[:k] if grades.get(d, 0) >= RELEVANT_GRADE) / k
 
 
+# R@k — какую долю всех релевантных документов нашли в первых k
 def recall_at_k(ranked: list[str], grades: dict[str, int], k: int = K) -> float:
     relevant = sum(1 for g in grades.values() if g >= RELEVANT_GRADE)
     if relevant == 0:
@@ -42,6 +40,7 @@ def recall_at_k(ranked: list[str], grades: dict[str, int], k: int = K) -> float:
     return sum(1 for d in ranked[:k] if grades.get(d, 0) >= RELEVANT_GRADE) / relevant
 
 
+# RR — 1 / место первого релевантного в топ-10 (среднее по запросам = MRR)
 def reciprocal_rank(ranked: list[str], grades: dict[str, int], k: int = K) -> float:
     for position, doc in enumerate(ranked[:k], start=1):
         if grades.get(doc, 0) >= RELEVANT_GRADE:
@@ -53,6 +52,7 @@ def dcg(gains: list[int], k: int = K) -> float:
     return sum((2 ** g - 1) / math.log2(i + 1) for i, g in enumerate(gains[:k], start=1))
 
 
+# nDCG — учитывает и оценку (0-3), и место; DCG делим на IDCG (идеальный порядок)
 def ndcg_at_k(ranked: list[str], grades: dict[str, int], k: int = K) -> float:
     ideal = dcg(sorted(grades.values(), reverse=True), k)
     if ideal == 0:

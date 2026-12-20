@@ -1,12 +1,6 @@
-"""Index build and query latency measurements on synthetic corpora.
-
-Index build time is measured separately for each mode with a cold morphology cache and
-includes reading documents, analysis and writing postings/statistics (commit included).
-Query latency is the server-side time of the full search pipeline (candidates, ranking,
-facets, snippets, response assembly) measured in-process with perf_counter_ns, after
-warm-up queries; HTTP overhead is not included. Quantiles use linear interpolation
-between closest ranks (Hyndman-Fan type 7, as numpy's default).
-"""
+# Замеры скорости на сгенерированных документах:
+# сколько строится индекс (для каждого режима отдельно) и сколько выполняется поиск.
+# Время поиска меряем внутри сервера, без учёта HTTP. Перед замером делаем пару "разогревочных" запросов.
 
 import hashlib
 import math

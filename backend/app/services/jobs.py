@@ -1,4 +1,5 @@
-"""In-process background jobs with real progress reported by the worker."""
+# Долгие операции (импорт, переиндексация) запускаем в отдельном потоке,
+# а фронт опрашивает их прогресс. Хранятся в памяти, после перезапуска сервера пропадают.
 
 import logging
 import threading
@@ -39,7 +40,7 @@ class JobRegistry:
         self._lock = threading.Lock()
 
     def start(self, kind: str, target: Callable[[Job], dict | None], group: str | None = None) -> Job:
-        """Jobs of one group are mutually exclusive (e.g. all operations rewriting an index)."""
+        # две операции из одной группы (например, обе меняют индекс) одновременно не запускаем
         with self._lock:
             group = group or kind
             if any(j.status == "running" and j.group == group for j in self._jobs.values()):

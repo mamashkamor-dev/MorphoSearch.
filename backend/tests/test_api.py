@@ -1,4 +1,4 @@
-"""Integration scenarios T01-T04, T08-T10, T13-T17, T19-T21 against PostgreSQL."""
+# интеграционные тесты, нужен PostgreSQL
 
 import io
 import math

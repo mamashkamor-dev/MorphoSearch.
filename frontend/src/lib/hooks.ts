@@ -22,7 +22,7 @@ export function useHashRoute(): [string, URLSearchParams, (path: string, params?
   return [state.path, state.params, navigate];
 }
 
-/** Polls a background job until it finishes; progress comes from the backend worker. */
+// раз в 600 мс спрашиваем у сервера статус фоновой задачи, пока она не завершится
 export function useJob(onFinish?: (job: Job) => void) {
   const [job, setJob] = useState<Job | null>(null);
   const finishRef = useRef(onFinish);

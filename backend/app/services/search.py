@@ -1,4 +1,4 @@
-"""Query pipeline: morphology -> postings -> AND/OR candidates -> scores -> facets -> page."""
+# Поиск: разбираем запрос -> находим документы по индексу -> считаем баллы -> фильтры -> нужная страница
 
 import threading
 import time
@@ -22,10 +22,10 @@ from app.services.retrieval import (
 )
 from app.services.snippets import highlight_ranges, make_snippet
 
-MAX_QUERY_TERMS = 32
+MAX_QUERY_TERMS = 32  # плюс ограничение 500 символов в схеме запроса
 
-# Held for the whole query; dictionary changes take it while swapping overrides and
-# re-indexing the affected documents, so a query never mixes old and new lemmas.
+# Блокировка на время поиска: пока меняется словарь и идёт переиндексация,
+# поиск ждёт, чтобы не получить наполовину обновлённый индекс.
 QUERY_GUARD = threading.RLock()
 
 
@@ -87,6 +87,7 @@ def _load_meta(session: Session, ids: set[int]) -> list[facet_service.DocMeta]:
 def _sort(metas: list[facet_service.DocMeta], scores: dict[int, ScoreBreakdown], sort: str, has_query: bool):
     if sort == "title":
         return sorted(metas, key=lambda m: (m.title.casefold(), m.id))
+    # если запроса нет, сортировать по релевантности нечего — сортируем по дате
     if sort == "date" or not has_query:
         return sorted(metas, key=lambda m: (m.year is None, -(m.year or 0), m.id))
     return sorted(metas, key=lambda m: (-scores[m.id].score, m.id))
@@ -95,6 +96,7 @@ def _sort(metas: list[facet_service.DocMeta], scores: dict[int, ScoreBreakdown],
 def search(session: Session, scope: str, morph: Morphology, params: SearchParams) -> dict:
     started = time.perf_counter_ns()
     query = to_nfc(params.query.strip())
+    # для TF-IDF нужны актуальные длины векторов документов
     if params.ranking == "tfidf" and query:
         ensure_norms(session, scope)
     with QUERY_GUARD:
@@ -214,7 +216,7 @@ HISTORY_DEDUP_SECONDS = 2
 
 
 def record_history(session: Session, scope: str, params: SearchParams, response: dict) -> None:
-    """Stores a user query; an identical query repeated within a moment (a client retry) is stored once."""
+    # если тот же запрос пришёл повторно за пару секунд, в историю второй раз не пишем
     query = params.query.strip()
     if not query:
         return

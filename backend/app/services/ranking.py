@@ -1,13 +1,11 @@
-"""BM25 and TF-IDF cosine scoring over postings fetched for the query terms.
-
-Both functions return the score together with per-term contributions, so the ranking
-explanation is produced by exactly the same arithmetic as the result list.
-"""
+# Две формулы ранжирования: BM25 и косинусная мера по TF-IDF.
+# Кроме итогового балла сохраняем вклад каждого слова — он выводится в окне «Почему этот документ».
 
 import math
 from collections import Counter
 from dataclasses import dataclass
 
+# стандартные значения, подбор под коллекцию не делали
 BM25_K1 = 1.2
 BM25_B = 0.75
 
@@ -39,6 +37,8 @@ class ScoreBreakdown:
     query_norm: float | None = None
 
 
+# idf для BM25: чем в меньшем числе документов встречается терм, тем он важнее.
+# +1 под логарифмом — чтобы idf не стал отрицательным для очень частых термов
 def bm25_idf(n_docs: int, df: int) -> float:
     return math.log(1 + (n_docs - df + 0.5) / (df + 0.5))
 
@@ -47,6 +47,7 @@ def bm25(query_terms: list[str], tf: dict[str, int], doc_length: int, stats: Cor
          k1: float = BM25_K1, b: float = BM25_B) -> ScoreBreakdown:
     counts = Counter(query_terms)
     length_ratio = doc_length / stats.avgdl if stats.avgdl > 0 else 0.0
+    # b — нормализация длины документа, k1 — насыщение частоты (повторы дают всё меньший прирост)
     norm = k1 * (1 - b + b * length_ratio)
     parts = []
     for term in dict.fromkeys(query_terms):
@@ -62,6 +63,7 @@ def tfidf_idf(n_docs: int, df: int) -> float:
     return math.log((n_docs + 1) / (df + 1)) + 1
 
 
+# вес терма: логарифм от tf, чтобы 10 повторов не весили в 10 раз больше одного
 def tfidf_weight(tf: int, idf: float) -> float:
     return (1 + math.log(tf)) * idf if tf > 0 else 0.0
 
@@ -75,6 +77,8 @@ def tfidf_cosine(query_terms: list[str], tf: dict[str, int], doc_length: int, do
                  stats: CorpusStats, df: dict[str, int]) -> ScoreBreakdown:
     counts = Counter(query_terms)
     q_norm = query_norm(query_terms, stats, df)
+    # косинусная мера: скалярное произведение / (длина вектора документа * длина вектора запроса).
+    # длина вектора документа заранее посчитана и лежит в document_stats.tfidf_norm
     denominator = doc_norm * q_norm
     parts = []
     for term in dict.fromkeys(query_terms):

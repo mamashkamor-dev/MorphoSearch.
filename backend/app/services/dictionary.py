@@ -1,10 +1,6 @@
-"""User lexicon overrides "word form -> lemma".
-
-A change is applied atomically: under the index write lock and the query guard the new
-override map is installed, every document whose surface index contains an affected word
-form gets its lemma postings rebuilt, and the transaction commits; on failure the previous
-map is restored and the index stays untouched.
-"""
+# Пользовательский словарь: можно указать, к какой лемме приводить словоформу,
+# если pymorphy ошибается. После изменения правила переиндексируем документы с этим словом.
+# Если что-то пошло не так — откатываем всё и возвращаем старые правила.
 
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
@@ -33,6 +29,7 @@ def _normalize_term(value: str, label: str) -> str:
 def list_overrides(session: Session, query: str | None) -> list[LexiconOverride]:
     stmt = select(LexiconOverride).order_by(LexiconOverride.surface_form)
     if query:
+        # экранируем % и _, чтобы LIKE искал их как обычные символы
         pattern = "%" + fold(query.strip()).replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
         stmt = stmt.where(or_(LexiconOverride.surface_form.like(pattern, escape="\\"),
                               LexiconOverride.lemma.like(pattern, escape="\\")))

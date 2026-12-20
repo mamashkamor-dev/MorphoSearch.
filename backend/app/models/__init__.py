@@ -62,6 +62,7 @@ class Document(Base):
     )
 
 
+# длина документа в словах и норма вектора для TF-IDF
 class DocumentStats(Base):
     __tablename__ = "document_stats"
 
@@ -71,6 +72,7 @@ class DocumentStats(Base):
     tfidf_norm: Mapped[float | None] = mapped_column(Float)
 
 
+# словарь индекса: все термы (отдельно для словоформ и для лемм)
 class Term(Base):
     __tablename__ = "terms"
 
@@ -81,6 +83,7 @@ class Term(Base):
     __table_args__ = (UniqueConstraint("mode", "term", name="uq_terms_mode_term"),)
 
 
+# запись индекса: терм встречается в документе tf раз на таких-то позициях
 class Posting(Base):
     __tablename__ = "postings"
 

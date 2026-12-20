@@ -1,4 +1,4 @@
-"""T05-T07: normalization pipeline and dictionary diagnostics."""
+# нормализация и диагностика словаря
 
 import pymorphy3
 import pytest

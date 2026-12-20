@@ -1,4 +1,4 @@
-"""T11-T13, T15, T18: ranking formulas, facets, snippets and metrics without the database."""
+# формулы ранжирования, фасеты, сниппеты, метрики — без БД
 
 import math
 

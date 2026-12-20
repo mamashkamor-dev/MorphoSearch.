@@ -1,4 +1,4 @@
-"""Text extraction, metadata parsing and duplicate fingerprints for imported files."""
+# Извлечение текста из файлов, разбор CSV/JSON, хэши для поиска дублей
 
 import csv
 import hashlib
@@ -65,7 +65,7 @@ def raw_hash(data: bytes) -> str:
 
 
 def decode_text(data: bytes) -> str:
-    """UTF-8 (with or without BOM) first; Windows-1251 only if UTF-8 decoding fails."""
+    # сначала пробуем UTF-8, потом Windows-1251
     try:
         return data.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -74,6 +74,7 @@ def decode_text(data: bytes) -> str:
         text = data.decode("cp1251")
     except UnicodeDecodeError as exc:
         raise ExtractionError("Не удалось определить кодировку: ожидается UTF-8 или Windows-1251") from exc
+    # в cp1251 "раскодируется" почти что угодно, поэтому проверяем, что там много русских букв
     letters = sum(ch.isalpha() for ch in text)
     if letters == 0 or sum("а" <= ch.lower() <= "я" or ch.lower() == "ё" for ch in text) / letters < 0.3:
         raise ExtractionError("Файл не похож на текст в кодировке UTF-8 или Windows-1251")
@@ -105,7 +106,7 @@ def extract_pdf(data: bytes) -> str:
         if pdf.needs_pass or pdf.is_encrypted:
             raise ExtractionError("Зашифрованные PDF не поддерживаются")
         text = "\n".join(page.get_text("text") for page in pdf)
-    # A line broken right after a hyphen continues the same compound word ("SQL-\nинъекция").
+    # перенос после дефиса — это одно слово: "SQL-\nинъекция"
     text = _PDF_HYPHEN_BREAK_RE.sub("-", text)
     if not text.strip():
         raise ExtractionError("В PDF нет текстового слоя (вероятно, это скан); распознавание OCR не поддерживается")
@@ -158,7 +159,7 @@ def _record_from_mapping(item: dict, index: int, file_type: str) -> Record:
 
 
 def parse_structured(file_type: str, data: bytes) -> list[tuple[Record | None, str | None]]:
-    """Returns (record, None) for valid rows and (None, error message) for invalid ones."""
+    # ошибка в одной строке не ломает весь файл: для неё возвращаем текст ошибки
     text = decode_text(data)
     if file_type == "json":
         try:

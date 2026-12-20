@@ -1,10 +1,6 @@
-"""Seeded generator of synthetic load-testing documents.
-
-Documents are assembled from topic vocabularies; every noun, adjective and verb is
-inflected by pymorphy3 into a random grammatical form, so the corpus contains real Russian
-word forms and the surface and lemma indexes differ in size. The texts are not meaningful
-and are labelled as synthetic everywhere they appear.
-"""
+# Генерация тестовых документов для замеров скорости.
+# Слова ставим в случайные падежи/формы через pymorphy, чтобы было похоже на настоящий текст.
+# Смысла в текстах нет. При одинаковом seed получаются одни и те же документы.
 
 import random
 from functools import lru_cache

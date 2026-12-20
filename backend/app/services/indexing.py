@@ -1,10 +1,9 @@
-"""Inverted index maintenance.
-
-A document is indexed as one field sequence: title tokens get positions 0..T-1, body tokens
-start at T+1, so no phrase can span the title/body boundary. dl(d) = T + B tokens.
-Every write runs inside the caller's transaction and bumps the scope generation, which
-invalidates cached TF-IDF document norms.
-"""
+# Инвертированный индекс: для каждого терма храним список документов, где он встречается,
+# сколько раз (tf) и на каких позициях.
+# Заголовок и текст нумеруем подряд, но между ними пропускаем одну позицию, чтобы фраза
+# не начиналась в названии и не заканчивалась в тексте. Пока позиции в ранжировании
+# не участвуют — храним их на будущее, для фразового поиска.
+# После любого изменения увеличиваем generation — по нему понимаем, что нормы TF-IDF надо пересчитать.
 
 import threading
 from collections import defaultdict
@@ -47,6 +46,7 @@ def ensure_terms(session: Session, mode: str, terms: Iterable[str]) -> dict[str,
         chunk = wanted[start:start + TERM_CHUNK]
         ids.update(session.execute(select(Term.term, Term.id).where(Term.mode == mode, Term.term.in_(chunk))).all())
     missing = [t for t in wanted if t not in ids]
+    # добавляем новые термы; если такой уже успели добавить, просто берём его id
     for start in range(0, len(missing), TERM_CHUNK):
         chunk = missing[start:start + TERM_CHUNK]
         stmt = pg_insert(Term).values([{"mode": mode, "term": t} for t in chunk]).on_conflict_do_nothing()
@@ -60,6 +60,7 @@ def ensure_terms(session: Session, mode: str, terms: Iterable[str]) -> dict[str,
 def _copy_postings(session: Session, rows: list[tuple[int, int, int, list[int]]]) -> None:
     if not rows:
         return
+    # COPY вместо INSERT — так массовая запись в postings идёт намного быстрее
     raw = session.connection().connection.driver_connection
     with raw.cursor() as cursor:
         with cursor.copy("COPY postings (term_id, document_id, tf, positions) FROM STDIN (FORMAT BINARY)") as copy:
@@ -124,7 +125,7 @@ def rebuild_scope(
     batch_size: int = 500,
     progress: Callable[[int, int], None] | None = None,
 ) -> int:
-    """Re-index every document with text in the scope inside the caller's transaction."""
+    # переиндексация всей области; документы с ошибкой извлечения пропускаем
     ids = session.scalars(
         select(Document.id)
         .where(Document.dataset_scope == scope, Document.index_status != "error")
@@ -182,18 +183,18 @@ WHERE s.document_id = scoped.document_id AND s.mode = :mode
 
 
 def ensure_norms(session: Session, scope: str) -> None:
-    """Recompute TF-IDF vector norms of every document if the scope changed since last time."""
+    # длины векторов документов для TF-IDF; пересчитываем, только если индекс менялся
     state = session.get(IndexState, scope)
     if state is None or state.norms_generation == state.generation:
         return
     with INDEX_WRITE_LOCK:
         session.rollback()
+        # ещё раз проверяем под блокировкой: другой поток мог уже всё пересчитать
         state = session.get(IndexState, scope, with_for_update=True)
         if state is None or state.norms_generation == state.generation:
             session.rollback()
             return
-        # Fresh or bulk-loaded tables have no planner statistics; without them PostgreSQL picks
-        # nested loops for the aggregation and the recomputation slows down by orders of magnitude.
+        # без ANALYZE после большой загрузки PostgreSQL выбирает медленный план запроса
         session.execute(text("ANALYZE documents, document_stats, postings, terms"))
         for mode in MODES:
             session.execute(_NORMS_SQL, {"scope": scope, "mode": mode})

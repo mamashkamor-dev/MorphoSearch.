@@ -9,7 +9,7 @@ export interface Series {
 const WIDTH = 640;
 const PAD = { top: 16, right: 16, bottom: 44, left: 52 };
 
-/** Axis maximum and ticks on a 1-2-5 step grid, so every tick label is a round number. */
+// подбираем шаг оси (1, 2, 5, 10...), чтобы подписи были круглыми числами
 function niceScale(value: number, count = 4): { top: number; ticks: number[] } {
   if (!(value > 0)) return { top: 1, ticks: [0, 0.25, 0.5, 0.75, 1] };
   const raw = value / count;

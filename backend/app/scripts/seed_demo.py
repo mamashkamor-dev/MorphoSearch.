@@ -1,6 +1,6 @@
-"""Adds demo corpus documents that are missing from the user collection (idempotent).
+"""Догружает недостающие документы демо-корпуса (можно запускать повторно).
 
-Usage: python -m app.scripts.seed_demo
+Запуск: python -m app.scripts.seed_demo
 """
 
 from app.db.session import session_scope
