@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     results_dir: Path = Path("/app/evaluation")
     max_file_mb: int = 20
     max_request_mb: int = 100
+    masha_password: str = ""
+    alisa_password: str = ""
+    dasha_password: str = ""
     seed_demo_on_start: bool = True
     log_level: str = "INFO"
 
