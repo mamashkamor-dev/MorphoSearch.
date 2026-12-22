@@ -6,6 +6,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy import func, select, text, update
 
+from app import auth
 from app.api import dictionary, documents, evaluation, index, search
 from app.config import get_settings
 from app.db.session import session_scope
@@ -61,6 +62,22 @@ app = FastAPI(
 )
 
 
+@app.middleware("http")
+async def require_api_auth(request: Request, call_next):
+    public_paths = (
+        "/api/auth/login",
+        "/api/health",
+        "/api/docs",
+        "/api/openapi.json",
+    )
+    if request.url.path.startswith("/api/") and request.url.path not in public_paths:
+        try:
+            auth._authenticated_username(request)
+        except Exception:
+            return JSONResponse(status_code=401, content={"detail": "Требуется авторизация"})
+    return await call_next(request)
+
+
 @app.exception_handler(AppError)
 async def app_error_handler(_: Request, exc: AppError):
     return JSONResponse(status_code=exc.status, content={"detail": exc.message})
@@ -99,5 +116,5 @@ def health():
             "demo_seeded": seeded, "active_jobs": active}
 
 
-for router in (system, search.router, documents.router, index.router, dictionary.router, evaluation.router):
+for router in (system, auth.router, search.router, documents.router, index.router, dictionary.router, evaluation.router):
     app.include_router(router, prefix="/api")

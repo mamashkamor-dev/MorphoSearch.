@@ -75,6 +75,33 @@ a { color: var(--accent); }
 .nav-link:hover { color: var(--text); }
 .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
 .topbar-status { margin-left: auto; font-size: 13px; white-space: nowrap; }
+.topbar-status { display: flex; align-items: center; gap: 12px; }
+.auth-user { color: var(--text); font-weight: 600; }
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, rgba(36, 91, 120, 0.12), transparent 34%),
+    var(--bg);
+}
+.auth-card {
+  width: min(390px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(32, 38, 49, 0.12);
+}
+.auth-mark { width: 44px; height: 44px; }
+.auth-card label { display: flex; flex-direction: column; gap: 5px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+.auth-card label .input { width: 100%; height: 42px; color: var(--text); }
+.auth-submit { width: 100%; height: 42px; }
 
 .main { max-width: 1480px; margin: 0 auto; padding: 20px 24px 48px; }
 

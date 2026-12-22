@@ -27,6 +27,10 @@ export class ApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const token = localStorage.getItem("morphosearch_auth");
+  const headers = new Headers(init.headers);
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  init = { ...init, headers };
   let response: Response;
   try {
     response = await fetch(`/api${path}`, init);
@@ -65,6 +69,11 @@ function query(params: Record<string, string | number | undefined | null>) {
 }
 
 export const api = {
+  login: (username: string, password: string) =>
+    request<{ token: string; username: string }>("/auth/login", json("POST", { username, password })),
+  me: () => request<{ username: string }>("/auth/me"),
+  logout: () => request<{ status: string }>("/auth/logout", { method: "POST" }),
+
   health: () => request<{ documents: number; demo_seeded: boolean; active_jobs: { id: string; kind: string; done: number; total: number }[] }>("/health"),
 
   search: (payload: SearchRequest, signal?: AbortSignal) => request<SearchResponse>("/search", json("POST", payload, signal)),
