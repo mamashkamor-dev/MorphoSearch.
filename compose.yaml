@@ -22,6 +22,9 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       MS_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-morpho}:${POSTGRES_PASSWORD:-morpho}@db:5432/${POSTGRES_DB:-morphosearch}
+      MS_MASHA_PASSWORD: ${MASHA_PASSWORD:-}
+      MS_ALISA_PASSWORD: ${ALISA_PASSWORD:-}
+      MS_DASHA_PASSWORD: ${DASHA_PASSWORD:-}
       MS_TEST_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-morpho}:${POSTGRES_PASSWORD:-morpho}@db:5432/morphosearch_test
       MS_TEST_DATA_DIR: /app/data
       MS_STORAGE_DIR: /app/storage
